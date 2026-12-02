@@ -41,7 +41,7 @@ h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter
 .bar{height:5px;background:var(--soft);border-radius:3px;overflow:hidden;margin:6px 0 8px}
 .bar i{display:block;height:100%;background:var(--pri-bg);border-radius:3px}
 .sub-tasks{margin-top:2px;border-top:1px solid var(--line)}
-.ver{text-align:center;color:var(--mute2);font-size:11.5px;letter-spacing:.2px;margin:16px 0 6px}.addlink{background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;min-height:38px;padding:0;display:inline-flex;align-items:center;gap:5px}.pl{font-style:normal;font-weight:700}
+.div{height:1px;background:var(--line);margin:2px 6px 14px}.ver{text-align:center;color:var(--mute2);font-size:11.5px;letter-spacing:.2px;margin:16px 0 6px}.addlink{background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;min-height:38px;padding:0;display:inline-flex;align-items:center;gap:5px}.pl{font-style:normal;font-weight:700}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
 .hero{background:var(--pri-bg);color:#fff;border-radius:18px;padding:16px;margin-bottom:var(--s)}
 .hero .big{font-size:22px;font-weight:700;line-height:1.1}
@@ -134,7 +134,7 @@ en:{home:'Home',today:'Today',week:'Week',month:'Month',year:'Year',set:'Setting
  save:'Save',del:'Delete',sure:'Confirm delete',cancel:'Cancel',cal:'Add to Google Calendar (reliable alert)',
  notif:'Notifications',perm:'Permission',notifTxt:'In-app alerts work while the app is open or recently used. For an alert that rings with the app closed, open a task with a time and tap "Add to Google Calendar".',enable:'Enable app notifications',unsupported:'Not supported',
  backup:'Backup',backupTxt:'Your data is stored on this device only. Take a backup before clearing browser data.',dl:'Download backup',restore:'Restore from file',restored:'Restored',badFile:'Invalid file',
- counts:function(g,t){return g+' goals · '+t+' tasks'},lang:'Language',theme:'Theme',mode:'Mode',light:'Light',dark:'Dark',logo:'Logo',classic:'Classic',ember:'Ember',pct:'%',progress:function(p){return p+'%'},doneAria:'Done',saveFail:'Could not save',noNotif:'Notifications not supported',loc:'en-US'},
+ counts:function(g,t){return g+' goals · '+t+' tasks'},days:'Days',lang:'Language',theme:'Theme',mode:'Mode',light:'Light',dark:'Dark',logo:'Logo',classic:'Classic',ember:'Ember',pct:'%',progress:function(p){return p+'%'},doneAria:'Done',saveFail:'Could not save',noNotif:'Notifications not supported',loc:'en-US'},
 ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'الشهر',year:'السنة',set:'الإعدادات',
  d_day:'اليوم',d_week:'الأسبوع',d_month:'الشهر',d_year:'السنة',g_day:'هدف اليوم',g_week:'هدف الأسبوع',g_month:'هدف الشهر',g_year:'هدف السنة',
  q:'ماذا أفعل اليوم؟',of:function(a,b){return a+' من '+b},todayProg:'تقدّم اليوم',next:'التالي',allDone:'خلّصت كل مهام اليوم.',noneToday:'لا مهام اليوم. اضغط + لإضافة أول مهمة',
@@ -148,8 +148,8 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  save:'حفظ',del:'حذف',sure:'تأكيد الحذف',cancel:'إلغاء',cal:'أضف إلى تقويم جوجل (تنبيه مضمون)',
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
- counts:function(g,t){return g+' هدف · '+t+' مهمة'},lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='6.2',APP_D=new Date(2026,11,2);
+ counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
+var KEY='mlm.v1';var APP_V='6.3',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 var LOGO_ART={classic:'<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7bff"/><stop offset="1" stop-color="#1740b0"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><path d="M382 190A140 140 0 1 0 396 262" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="34" stroke-linecap="round"/><path d="M186 262l54 54 104-124" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg>',ember:'<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#d92d1b"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eg)"/><circle cx="366" cy="150" r="34" fill="#fff" opacity=".92"/><path d="M88 378 L200 206 L262 300 L324 206 L436 378" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 var MARK_ID='ember';
@@ -250,13 +250,13 @@ function render(){
   h1.textContent=t('weekTitle');hs.textContent='';
   hn.innerHTML=navP('week');
   var wg=goalsFor('week',ui.anchor);
-  if(wg.length)html+='<h2>'+LVG('week')+'</h2>'+wg.map(goalCard).join('');
-  html+=weekDays(ui.anchor).map(function(d){return dayBlock(d,true)}).join('');
+  if(wg.length)html+='<h2>'+LVG('week')+'</h2>'+wg.map(goalCard).join('')+'<div class="div"></div>';
+  html+='<h2>'+t('days')+'</h2>'+weekDays(ui.anchor).map(function(d){return dayBlock(d,true)}).join('');
  }else if(ui.tab==='month'){
   h1.textContent=t('monthTitle');hs.textContent='';
   hn.innerHTML=navP('month');
   var mg=goalsFor('month',ui.anchor);
-  if(mg.length)html+='<h2>'+LVG('month')+'</h2>'+mg.map(goalCard).join('');
+  if(mg.length)html+='<h2>'+LVG('month')+'</h2>'+mg.map(goalCard).join('')+'<div class="div"></div>';
   var y0=ui.anchor.getFullYear(),m0=ui.anchor.getMonth(),first=new Date(y0,m0,1),last=new Date(y0,m0+1,0),ws=weekStart(first),wi=0;
   while(ws<=last){var days=weekDays(ws).filter(function(d){return d.getMonth()===m0}),wend=new Date(ws);wend.setDate(ws.getDate()+6);wi++;
    var body=days.map(function(d){return dayBlock(d,false)}).join('');var cnt=0;days.forEach(function(d){cnt+=S.tasks.filter(function(x){return x.date===ymd(d)}).length});
