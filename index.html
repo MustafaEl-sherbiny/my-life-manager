@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#0d1b2e;--mute:#5d6b82;--mute2:#8a97ac;--pri:#1d4ed8;--pri-bg:#1d4ed8;--pri-d:#1740b0;--soft:#e9efff;--line:#e6eaf2;--red:#c2261f;--dangersoft:#fdeceb;--warnsoft:#fff3df;--warnink:#9a5b00;--nav:rgba(255,255,255,.96);--chk:#b5c0d3;--r:14px;--s:12px}
-html[data-mode=dark]{--bg:#0b1220;--card:#141d2e;--ink:#e9eefb;--mute:#9aa8bf;--mute2:#8593a9;--line:#22304a;--red:#f87171;--dangersoft:rgba(248,113,113,.16);--warnsoft:rgba(251,191,36,.16);--warnink:#fbbf24;--nav:rgba(14,21,34,.96);--chk:#3a4a63}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#0d1b2e;--mute:#5d6b82;--mute2:#8a97ac;--pri:#1d4ed8;--pri-bg:#1d4ed8;--pri-d:#1740b0;--soft:#e9efff;--line:#e6eaf2;--red:#c2261f;--dangersoft:#fdeceb;--warnsoft:#fff3df;--warnink:#9a5b00;--grn:#15803d;--grnsoft:#eaf7ef;--org:#b45309;--orgsoft:#fff1e0;--nav:rgba(255,255,255,.96);--chk:#b5c0d3;--r:14px;--s:12px}
+html[data-mode=dark]{--bg:#0b1220;--card:#141d2e;--ink:#e9eefb;--mute:#9aa8bf;--mute2:#8593a9;--line:#22304a;--red:#f87171;--dangersoft:rgba(248,113,113,.16);--warnsoft:rgba(251,191,36,.16);--warnink:#fbbf24;--grn:#4ade80;--grnsoft:rgba(74,222,128,.13);--org:#fb923c;--orgsoft:rgba(251,146,60,.15);--nav:rgba(14,21,34,.96);--chk:#3a4a63}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;font-size:14.5px;line-height:1.5}
 body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
@@ -31,9 +31,9 @@ h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter
 .chk{width:24px;height:24px;border-radius:8px;border:1.8px solid var(--chk);background:var(--card);flex:none;display:grid;place-items:center;color:#fff;font-size:14px;padding:0;font-weight:700}
 .chk.on{background:var(--pri-bg);border-color:var(--pri-bg)}
 .title{flex:1;min-width:0;font-size:14.5px;line-height:1.4;word-break:break-word}
-.title.done{text-decoration:line-through;color:var(--mute2)}
+.title.done{text-decoration:line-through;color:var(--grn)}
 .meta{font-size:12px;color:var(--mute);font-weight:400}
-.meta.late{color:var(--red)}.meta.done{text-decoration:line-through;color:var(--mute2)}.row .acts{display:flex;flex:none}.act{background:none;border:0;color:var(--mute2);width:40px;height:44px;display:grid;place-items:center}.act svg{width:18px;height:18px}.act.arm{color:#fff;background:var(--red);border-radius:10px}.focus{border:1.5px solid var(--pri);background:var(--soft)}.focus b{color:var(--pri)}
+.meta.overdue{color:var(--org)}.meta.incomplete{color:var(--red)}.meta.done{text-decoration:line-through;color:var(--grn)}.row .acts{display:flex;flex:none}.act{background:none;border:0;color:var(--mute2);width:40px;height:44px;display:grid;place-items:center}.act svg{width:18px;height:18px}.act.arm{color:#fff;background:var(--red);border-radius:10px}.focus{border:1.5px solid var(--pri);background:var(--soft)}.focus b{color:var(--pri)}
 .edit{background:none;border:0;color:var(--mute2);width:36px;height:40px;flex:none;display:grid;place-items:center}
 .edit svg{width:17px;height:17px}
 .goal .gt{font-weight:600;font-size:15px}
@@ -89,11 +89,11 @@ input[type=date],input[type=time]{text-align:start}
 .sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.dot{width:36px;height:36px;border-radius:12px;border:0;color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}.dot.on{outline:2.5px solid var(--pri);outline-offset:2px}.logoprev{display:flex;justify-content:center;padding:12px 0 2px}
 .lang{display:flex;gap:8px;margin-top:8px}.lang button{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:500}.lang button.on{background:var(--pri-bg);color:#fff}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;padding-bottom:2px}.chip{flex:none;border:0;background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;min-height:36px}.chip.on{background:var(--pri-bg);color:#fff}
-.bd{flex:none;font-size:11px;font-weight:600;border-radius:8px;padding:2px 7px}.bd.overdue{background:var(--dangersoft);color:var(--red)}.bd.incomplete{background:var(--warnsoft);color:var(--warnink)}
+.bd{flex:none;font-size:11px;font-weight:600;border-radius:8px;padding:2px 7px}.bd.overdue{background:var(--orgsoft);color:var(--org)}.bd.incomplete{background:var(--dangersoft);color:var(--red)}
 .card.day .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}.card.day.istoday{box-shadow:inset 0 0 0 1.5px var(--pri)}.card.day .dh b{font-size:14px}
 .trow{background:var(--bg);border-radius:12px;padding:3px 4px 3px 12px;margin-top:6px;min-height:50px;gap:10px}.trow+.trow{border-top:0}.row.trow{border-top:0}
 html[dir=rtl] .trow{padding:3px 12px 3px 4px}
-.trow .title{font-size:14.5px;font-weight:500}.trow .title.done{font-weight:400}
+.trow.isdone{background:var(--grnsoft);border-radius:10px}.trow .title{font-size:14.5px;font-weight:500}.trow .title.done{font-weight:400}
 .card h2,.card .dh{letter-spacing:0}.card.day{padding:12px 12px 8px}.act{width:38px;height:42px}
 .card:has(>.trow){padding:6px 10px 10px}
 </style>
@@ -151,7 +151,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='6.4',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='6.5',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 var LOGO_ART={classic:'<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7bff"/><stop offset="1" stop-color="#1740b0"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><path d="M382 190A140 140 0 1 0 396 262" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="34" stroke-linecap="round"/><path d="M186 262l54 54 104-124" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg>',ember:'<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#d92d1b"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eg)"/><circle cx="366" cy="150" r="34" fill="#fff" opacity=".92"/><path d="M88 378 L200 206 L262 300 L324 206 L436 378" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 var MARK_ID='ember';
@@ -208,7 +208,7 @@ function taskRow(x,showGoal){
  var tk=ymd(new Date());var st=taskState(x);
  var g=showGoal&&x.goalId?S.goals.find(function(y){return y.id===x.goalId}):null;
  var meta=[];if(x.date&&x.date!==tk&&showGoal)meta.push(esc(dfmt(parse(x.date),{day:'numeric',month:'short'})));if(x.time)meta.push(IC.clock+esc(fmtTime(x.time)));if(g)meta.push(IC.goal+esc(g.title));
- return '<div class="row trow"><button class="chk'+(x.done?' on':'')+'" data-a="tt" data-id="'+x.id+'" aria-label="'+t('doneAria')+'">'+(x.done?'✓':'')+'</button><div class="title'+(x.done?' done':'')+'">'+esc(x.title)+(meta.length?'<div class="meta'+(st==='overdue'||st==='incomplete'?' late':'')+(x.done?' done':'')+'">'+meta.join(' &nbsp;·&nbsp; ')+'</div>':'')+'</div>'+badge(st)+'<div class="acts"><button class="act" data-a="et" data-id="'+x.id+'" aria-label="edit">'+IC.pen+'</button><button class="act" data-a="xt" data-id="'+x.id+'" aria-label="delete">'+IC.trash+'</button></div></div>'}
+ return '<div class="row trow'+(x.done?' isdone':'')+'"><button class="chk'+(x.done?' on':'')+'" data-a="tt" data-id="'+x.id+'" aria-label="'+t('doneAria')+'">'+(x.done?'✓':'')+'</button><div class="title'+(x.done?' done':'')+'">'+esc(x.title)+(meta.length?'<div class="meta'+(st==='overdue'||st==='incomplete'?' '+st:'')+(x.done?' done':'')+'">'+meta.join(' &nbsp;·&nbsp; ')+'</div>':'')+'</div>'+badge(st)+'<div class="acts"><button class="act" data-a="et" data-id="'+x.id+'" aria-label="edit">'+IC.pen+'</button><button class="act" data-a="xt" data-id="'+x.id+'" aria-label="delete">'+IC.trash+'</button></div></div>'}
 function goalCard(g){
  return '<div class="card goal"><div class="row"><button class="chk'+(g.done?' on':'')+'" data-a="tg" data-id="'+g.id+'" aria-label="'+t('doneAria')+'">'+(g.done?'✓':'')+'</button><div class="title gt">'+esc(g.title)+'</div><button class="edit" data-a="eg" data-id="'+g.id+'" aria-label="edit">'+IC.pen+'</button></div></div>'}
 function br(s){return esc(s).replace(/\n/g,'<br>')}
