@@ -122,7 +122,8 @@ bell:'<svg class="mi" style="width:15px;height:15px" viewBox="0 0 24 24" fill="n
 chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'};
 var TR={
 en:{home:'Home',today:'Today',week:'Week',month:'Month',year:'Year',set:'Settings',
- d_day:'Day',d_week:'Week',d_month:'Month',d_year:'Year',g_day:'Day goal',g_week:'Week goal',g_month:'Month goal',g_year:'Year goal',
+ d_day:'Day',d_week:'Week',d_month:'Month',d_year:'Year',g_day:'Day goal',g_week:'Week goals',g_month:'Month goals',g_year:'Year goals',
+ tk_week:'Week tasks',tk_month:'Month tasks',
  q:'What am I doing today?',of:function(a,b){return a+' of '+b},todayProg:'Today\'s progress',next:'Next',allDone:'All of today\'s tasks are done.',noneToday:'No tasks today. Tap + to add the first.',
  left:'Left today',late:'Overdue',open:'Open goals',cur:'My current goals',noGoals:'No goals yet. Start with a year goal.',
  overdue:'Overdue',todayTasks:'Today\'s tasks',empty:'An empty day.\nTap + to add a task or a goal.',noGoalsP:function(l){return 'No goals for this period.\nTap + and add a '+l.toLowerCase()+' goal.'},
@@ -136,7 +137,8 @@ en:{home:'Home',today:'Today',week:'Week',month:'Month',year:'Year',set:'Setting
  backup:'Backup',backupTxt:'Your data is stored on this device only. Take a backup before clearing browser data.',dl:'Download backup',restore:'Restore from file',restored:'Restored',badFile:'Invalid file',
  counts:function(g,t){return g+' goals · '+t+' tasks'},days:'Days',lang:'Language',theme:'Theme',mode:'Mode',light:'Light',dark:'Dark',logo:'Logo',classic:'Classic',ember:'Ember',pct:'%',progress:function(p){return p+'%'},doneAria:'Done',saveFail:'Could not save',noNotif:'Notifications not supported',loc:'en-US'},
 ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'الشهر',year:'السنة',set:'الإعدادات',
- d_day:'اليوم',d_week:'الأسبوع',d_month:'الشهر',d_year:'السنة',g_day:'هدف اليوم',g_week:'هدف الأسبوع',g_month:'هدف الشهر',g_year:'هدف السنة',
+ d_day:'اليوم',d_week:'الأسبوع',d_month:'الشهر',d_year:'السنة',g_day:'هدف اليوم',g_week:'أهداف الأسبوع',g_month:'أهداف الشهر',g_year:'أهداف السنة',
+ tk_week:'مهام الأسبوع',tk_month:'مهام الشهر',
  q:'ماذا أفعل اليوم؟',of:function(a,b){return a+' من '+b},todayProg:'تقدّم اليوم',next:'التالي',allDone:'خلّصت كل مهام اليوم.',noneToday:'لا مهام اليوم. اضغط + لإضافة أول مهمة',
  left:'متبقية اليوم',late:'متأخرة',open:'أهداف مفتوحة',cur:'أهدافي الحالية',noGoals:'لا أهداف بعد. ابدأ بهدف السنة.',
  overdue:'متأخرة',todayTasks:'مهام اليوم',empty:'يوم فاضي.\nاضغط + لإضافة مهمة أو هدف.',noGoalsP:function(l){return 'لا أهداف لهذه الفترة.\nاضغط + وأضف هدف '+l},
@@ -149,7 +151,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='6.3',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='6.4',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 var LOGO_ART={classic:'<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7bff"/><stop offset="1" stop-color="#1740b0"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><path d="M382 190A140 140 0 1 0 396 262" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="34" stroke-linecap="round"/><path d="M186 262l54 54 104-124" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg>',ember:'<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#d92d1b"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#eg)"/><circle cx="366" cy="150" r="34" fill="#fff" opacity=".92"/><path d="M88 378 L200 206 L262 300 L324 206 L436 378" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 var MARK_ID='ember';
@@ -251,12 +253,13 @@ function render(){
   hn.innerHTML=navP('week');
   var wg=goalsFor('week',ui.anchor);
   if(wg.length)html+='<h2>'+LVG('week')+'</h2>'+wg.map(goalCard).join('')+'<div class="div"></div>';
-  html+='<h2>'+t('days')+'</h2>'+weekDays(ui.anchor).map(function(d){return dayBlock(d,true)}).join('');
+  html+='<h2>'+t('tk_week')+'</h2>'+weekDays(ui.anchor).map(function(d){return dayBlock(d,true)}).join('');
  }else if(ui.tab==='month'){
   h1.textContent=t('monthTitle');hs.textContent='';
   hn.innerHTML=navP('month');
   var mg=goalsFor('month',ui.anchor);
   if(mg.length)html+='<h2>'+LVG('month')+'</h2>'+mg.map(goalCard).join('')+'<div class="div"></div>';
+  html+='<h2>'+t('tk_month')+'</h2>';
   var y0=ui.anchor.getFullYear(),m0=ui.anchor.getMonth(),first=new Date(y0,m0,1),last=new Date(y0,m0+1,0),ws=weekStart(first),wi=0;
   while(ws<=last){var days=weekDays(ws).filter(function(d){return d.getMonth()===m0}),wend=new Date(ws);wend.setDate(ws.getDate()+6);wi++;
    var body=days.map(function(d){return dayBlock(d,false)}).join('');var cnt=0;days.forEach(function(d){cnt+=S.tasks.filter(function(x){return x.date===ymd(d)}).length});
