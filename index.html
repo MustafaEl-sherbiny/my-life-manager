@@ -55,7 +55,7 @@ h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter
 .lv .t{flex:1;min-width:0;font-size:14px}
 .lv .pc{font-size:12px;color:var(--mute);flex:none}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin-bottom:var(--s)}
-.stats div{background:var(--card);border-radius:var(--r);padding:10px 6px;text-align:center}
+.stats .stat{background:var(--card);border-radius:var(--r);padding:10px 6px;text-align:center;border:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s,transform .08s}.stats .stat:active{background:var(--soft);transform:scale(.985)}.stats .stat:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .stats b{display:block;font-size:20px;color:var(--pri)}
 .stats span{font-size:11.5px;color:var(--mute)}
 nav.tabs{position:fixed;bottom:0;inset-inline:0;background:var(--nav);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
@@ -151,7 +151,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',splash:'شاشة البداية',splLight:'فاتحة',splBrand:'ألوان الشعار',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='7.10',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='7.11',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -234,7 +234,7 @@ function render(){
   h1.textContent=t('greet')(t('hello')[gi],S.name);hs.textContent=plabel('day',now);
   var pc0=td.length?Math.round(100*dn/td.length):0;
   html+='<div class="hero"><div class="lbl">'+t('todayProg')+'</div><div class="big">'+t('of')(n(dn),n(td.length))+'</div><div class="bar"><i style="width:'+pc0+'%"></i></div><div class="next">'+(pend.length?t('next')+': '+esc(pend[0].title)+(pend[0].time?' · '+esc(fmtTime(pend[0].time)):''):(td.length?t('allDone'):t('noneToday')))+'</div></div>';
-  html+='<div class="stats"><div><b>'+n(td.length-dn)+'</b><span>'+t('left')+'</span></div><div><b style="color:'+(lt?'var(--red)':'var(--pri)')+'">'+n(lt)+'</b><span>'+t('late')+'</span></div></div>';
+  html+='<div class="stats"><button class="stat" data-a="stat" data-id="incomplete" aria-label="'+t('left')+'"><b>'+n(td.length-dn)+'</b><span>'+t('left')+'</span></button><button class="stat" data-a="stat" data-id="overdue" aria-label="'+t('late')+'"><b style="color:'+(lt?'var(--red)':'var(--pri)')+'">'+n(lt)+'</b><span>'+t('late')+'</span></button></div>';
  }else if(ui.tab==='today'){
   var tk=ymd(now);h1.textContent=t('q');hs.textContent=plabel('day',now);
   var tt=S.tasks.filter(function(x){return x.date===tk}),done=tt.filter(function(x){return x.done}).length;
@@ -319,6 +319,7 @@ document.addEventListener('click',function(e){
  else if(a==='fdone'){var fz=S.tasks.find(function(y){return y.id===S.focusId});if(fz)fz.done=true;S.focusId='';save();render()}
  else if(a==='fstop'){S.focusId='';save();render()}
  else if(a==='flt'){ui.filter=id;render()}
+ else if(a==='stat'){ui.tab='today';ui.filter=id;ui.anchor=new Date();ui.menu=false;render();window.scrollTo(0,0)}
  else if(a==='nd'){ui.menu=false;taskForm({title:'',date:id,time:'',goalId:'',remind:'0',notes:''})}
  else if(a==='lang'){S.lang=id;save();render()}
  else if(a==='nx'){ui.anchor=shift(ui.tab,ui.anchor,+id);render()}
