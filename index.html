@@ -96,7 +96,12 @@ input[type=date],input[type=time]{text-align:start}
 .trow{background:var(--bg);border-radius:12px;padding:3px 4px 3px 12px;margin-top:6px;min-height:50px;gap:8px}.trow+.trow{border-top:0}.row.trow{border-top:0}
 html[dir=rtl] .trow{padding:3px 12px 3px 4px}
 .trow.isdone{background:var(--grnsoft);border-radius:10px}.trow .title{font-size:14.5px;font-weight:500}
-.trow .title .meta,.trow .title .tnote{text-align:start;max-width:100%}.trow .title.done{font-weight:400}
+.trow .title .meta,.trow .title .tnote{text-align:start;max-width:100%}
+.tm{display:flex;gap:8px;align-items:center}
+.tm input{flex:1;min-width:0}
+.ampm{display:flex;gap:4px;flex:none;background:var(--bg);border-radius:12px;padding:4px}
+.seg{background:none;border:0;font:inherit;font-size:13px;font-weight:700;color:var(--mute);border-radius:9px;padding:0;min-width:50px;min-height:36px;cursor:pointer}
+.seg.on{background:var(--pri-bg);color:#fff}.trow .title.done{font-weight:400}
 .card h2,.card .dh{letter-spacing:0}.card.day{padding:12px 12px 8px}.act{width:38px;height:42px}
 .card:has(>.trow){padding:6px 10px 10px}
 #ng{position:fixed;inset:0;background:var(--bg);z-index:120;display:grid;place-items:center;padding:22px}#ng .ngc{background:var(--card);border-radius:var(--r);padding:24px 18px 18px;width:100%;max-width:340px;text-align:center}#ng .mk svg{width:54px;height:54px}#ng h3{font-size:18px;margin:12px 0 4px}#ng p{margin:0 0 14px;color:var(--mute);font-size:13px}#ng input,.card input.nm{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 12px;text-align:center;font-family:inherit}#ng .btn{margin-top:12px;width:100%}#ng .btn.save{background:var(--pri-bg);color:#fff}#ng .mk{justify-content:center}.card input.nm{margin-top:8px}.card .btn.nmbtn{margin-top:8px;width:100%;background:var(--pri-bg);color:#fff}#cf{position:fixed;inset:0;background:rgba(8,14,26,.42);z-index:130;display:grid;place-items:center;padding:22px}#cf .cfc{background:var(--card);border-radius:var(--r);padding:20px 16px 14px;width:100%;max-width:320px}#cf p{margin:0 0 14px;font-size:15px;line-height:1.5;text-align:center;color:var(--ink)}#cf .row2{display:flex;gap:10px}#cf .btn{flex:1;width:auto;margin:0;min-height:46px}#cf .btn.no{background:var(--bg);color:var(--ink)}#cf .btn.yes{background:var(--red);color:#fff}</style>
@@ -133,7 +138,7 @@ en:{home:'Home',today:'Today',week:'Week',month:'Month',year:'Year',set:'Setting
  goalsOf:function(l){return l+' goals'},goalsN:function(k){return k+(k==='1'?' goal':' goals')},addGoalP:function(l){return 'Add a '+l.toLowerCase()+' goal'},
  incomplete:'Incomplete',done:'Done',all:'All',todo:'To do',addDay:'Add task',noTasks:'No tasks',tasksN:function(k){return k+(k==='1'?' task':' tasks')},weekN:function(k){return 'Week '+k},weekTitle:'This week',monthTitle:'This month',yearTitle:'Year goals',focus:'Working on now',finish:'Mark done',stop:'Stop',pick:'Choose what you are working on',noFocus:'Nothing to focus on yet. Add a task for today.',hello:['Quiet night','Good morning','Good afternoon','Good evening'],greet:function(g,n){return n?g+', '+n:g},nmQ:'What should I call you?',nmHint:'Just your name. It stays on this phone.',nmPh:'Your name',nmGo:'Start',nmCard:'Name',nmSave:'Save',delTaskQ:'Delete this task?',delGoalQ:'Delete this goal? Its tasks stay, without a goal.',
  addTaskG:'+ Add task to this goal',newTask:'New task',editTask:'Edit task',newGoal:'New goal',editGoal:'Edit goal',
- fTask:'Task',fTaskPh:'e.g. Send the quote',fGoalPh:'e.g. Deliver my first client video',fTitle:'Title',fLevel:'Level',fDate:'Date (any day inside the period)',fDate2:'Date',fTime:'Time (optional)',fRem:'Reminder',fGoal:'Goal',fNotes:'Notes',
+ fTask:'Task',fTaskPh:'e.g. Send the quote',fGoalPh:'e.g. Deliver my first client video',fTitle:'Title',fLevel:'Level',fDate:'Date (any day inside the period)',fDate2:'Date',fTime:'Time (optional)',tmPh:'7:30',am:'AM',pm:'PM',ampm:'AM or PM',fRem:'Reminder',fGoal:'Goal',fNotes:'Notes',
  remNone:'None',remAt:'At the time',rem10:'10 minutes before',rem30:'30 minutes before',rem60:'1 hour before',noGoal:'No goal',
  save:'Save',del:'Delete',sure:'Confirm delete',cancel:'Cancel',cal:'Add to Google Calendar (reliable alert)',
  notif:'Notifications',perm:'Permission',notifTxt:'In-app alerts work while the app is open or recently used. For an alert that rings with the app closed, open a task with a time and tap "Add to Google Calendar".',enable:'Enable app notifications',unsupported:'Not supported',
@@ -148,13 +153,13 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  goalsOf:function(l){return 'أهداف '+l},goalsN:function(k){return k+' هدف'},addGoalP:function(l){return 'أضف هدف '+l},
  incomplete:'لم تكتمل',done:'تمت',all:'الكل',todo:'للتنفيذ',addDay:'مهمة',noTasks:'لا مهام',tasksN:function(k){return k+' مهمة'},weekN:function(k){return 'الأسبوع '+k},weekTitle:'هذا الأسبوع',monthTitle:'هذا الشهر',yearTitle:'أهداف السنة',focus:'أشتغل على إيه دلوقتي',finish:'تم',stop:'إيقاف',pick:'اختر ما تعمل عليه الآن',noFocus:'لا شيء للتركيز عليه. أضف مهمة لليوم.',hello:['ليلة هادئة','صباح الخير','مساء النور','مساء الخير'],greet:function(g,n){return n?g+' يا '+n:g},nmQ:'ما اسمك؟',nmHint:'الاسم فقط. يبقى على هذا الهاتف.',nmPh:'اسمك',nmGo:'ابدأ',nmCard:'الاسم',nmSave:'حفظ',delTaskQ:'حذف هذه المهمة؟',delGoalQ:'حذف هذا الهدف؟ المهام تبقى من غير هدف.',
  addTaskG:'+ مهمة لهذا الهدف',newTask:'مهمة جديدة',editTask:'تعديل المهمة',newGoal:'هدف جديد',editGoal:'تعديل الهدف',
- fTask:'المهمة',fTaskPh:'مثلاً: أرسل عرض السعر',fGoalPh:'مثلاً: أخلص أول فيديو لعميل',fTitle:'العنوان',fLevel:'المستوى',fDate:'التاريخ (أي يوم داخل الفترة)',fDate2:'التاريخ',fTime:'الوقت (اختياري)',fRem:'تذكير',fGoal:'الهدف',fNotes:'ملاحظات',
+ fTask:'المهمة',fTaskPh:'مثلاً: أرسل عرض السعر',fGoalPh:'مثلاً: أخلص أول فيديو لعميل',fTitle:'العنوان',fLevel:'المستوى',fDate:'التاريخ (أي يوم داخل الفترة)',fDate2:'التاريخ',fTime:'الوقت (اختياري)',tmPh:'٧:٣٠',am:'ص',pm:'م',ampm:'صباحاً أو مساءً',fRem:'تذكير',fGoal:'الهدف',fNotes:'ملاحظات',
  remNone:'بدون',remAt:'في الموعد',rem10:'قبل ١٠ دقائق',rem30:'قبل ٣٠ دقيقة',rem60:'قبل ساعة',noGoal:'بدون هدف',
  save:'حفظ',del:'حذف',sure:'تأكيد الحذف',cancel:'إلغاء',cal:'أضف إلى تقويم جوجل (تنبيه مضمون)',
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='7.17',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='7.18',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -197,6 +202,9 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function goalTasks(g){return S.tasks.filter(function(x){return x.goalId===g.id})}
 function prog(g){var x=goalTasks(g);if(!x.length)return g.done?100:0;return Math.round(100*x.filter(function(y){return y.done}).length/x.length)}
 function pcs(p){return t('progress')(n(p))}
+function pad2(n){return (n<10?'0':'')+n}
+function fmt12(t){if(!t)return'';var p=String(t).split(':'),h=+p[0]%12;if(h===0)h=12;return n(h)+':'+n(p[1]||'00')}
+function parseTime(raw,pm){raw=String(raw||'').replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))}).replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}).trim();if(!raw)return'';if(/^\d{3,4}$/.test(raw))raw=raw.slice(0,-2)+':'+raw.slice(-2);var m=raw.match(/^(\d{1,2})\s*[:.,٫،]?\s*(\d{0,2})\s*(am|pm|a|p|ص|م)?$/i);if(!m)return'';var h=+m[1],mi=m[2]?+m[2]:0,per=(m[3]||'').toLowerCase();if(mi>59||h>24)return'';var isPM=!!pm;if(per==='am'||per==='a'||per==='ص')isPM=false;else if(per==='pm'||per==='p'||per==='م')isPM=true;if(h>12){return h>23?'':pad2(h)+':'+pad2(mi)}if(h===12)h=0;if(isPM)h+=12;if(h===24)h=0;return pad2(h)+':'+pad2(mi)}
 function fmtTime(v){if(!v)return'';var p=v.split(':');return new Date(2000,0,1,+p[0],+p[1]).toLocaleTimeString(L().loc,{hour:'numeric',minute:'2-digit'})}
 function goalsFor(level,d){var k=pkey(level,d);return S.goals.filter(function(g){return g.level===level&&g.period===k})}
 
@@ -317,10 +325,10 @@ function calLink(x){
  if(x.time){var s=d+'T'+x.time.replace(':','')+'00';var e=parse(x.date);var p=x.time.split(':');e.setHours(+p[0],+p[1]+30);dates=s+'/'+ymd(e).replace(/-/g,'')+'T'+pad(e.getHours())+pad(e.getMinutes())+'00'}
  else{var nx=parse(x.date);nx.setDate(nx.getDate()+1);dates=d+'/'+ymd(nx).replace(/-/g,'')}
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.title)+'&dates='+dates+'&details='+encodeURIComponent((x.notes||'')+' - My Life Manager')}
-function taskForm(x){
+function taskForm(x){x=x||{};ui.ampm=(x.time?(+String(x.time).split(':')[0]>=12?'pm':'am'):(new Date().getHours()>=12?'pm':'am'));
  x=x||{title:'',date:ymd(defDate()),time:'',goalId:'',remind:'0',notes:''};
  var gl=S.goals.filter(function(g){return g.level!=='day'}).sort(function(a,b){return a.level.localeCompare(b.level)||a.period.localeCompare(b.period)});
- sheet('<h3>'+(x.id?t('editTask'):t('newTask'))+'</h3><label>'+t('fTask')+'</label><input id="f_title" value="'+esc(x.title)+'" placeholder="'+t('fTaskPh')+'"><label>'+t('fDate2')+'</label><input type="date" id="f_date" value="'+esc(x.date||'')+'"><label>'+t('fTime')+'</label><input type="time" id="f_time" value="'+esc(x.time||'')+'"><label>'+t('fRem')+'</label><select id="f_rem">'+[['-1','remNone'],['0','remAt'],['10','rem10'],['30','rem30'],['60','rem60']].map(function(o){return opt(o[0],t(o[1]),String(x.remind)===o[0])}).join('')+'</select><label>'+t('fGoal')+'</label><select id="f_goal">'+opt('',t('noGoal'),!x.goalId)+gl.map(function(g){return opt(g.id,LV(g.level)+' · '+g.title,x.goalId===g.id)}).join('')+'</select><label>'+t('fNotes')+'</label><textarea id="f_notes">'+esc(x.notes||'')+'</textarea>'+(x.id?'<a class="cal" target="_blank" rel="noopener" href="'+calLink(x)+'">'+IC.bell+t('cal')+'</a>':'')+'<div class="btns"><button class="save" data-a="st" data-id="'+(x.id||'')+'">'+t('save')+'</button>'+(x.id?'<button class="del" data-a="dt" data-id="'+x.id+'">'+t('del')+'</button>':'')+'<button class="cancel" data-a="close">'+t('cancel')+'</button></div>')}
+ sheet('<h3>'+(x.id?t('editTask'):t('newTask'))+'</h3><label>'+t('fTask')+'</label><input id="f_title" value="'+esc(x.title)+'" placeholder="'+t('fTaskPh')+'"><label>'+t('fDate2')+'</label><input type="date" id="f_date" value="'+esc(x.date||'')+'"><label>'+t('fTime')+'</label><div class="tm"><input id="f_time" type="text" inputmode="numeric" autocomplete="off" placeholder="'+t('tmPh')+'" value="'+esc(fmt12(x.time||''))+'"><div class="ampm" id="f_ampm" role="group" aria-label="'+t('ampm')+'"><button type="button" class="seg'+(ui.ampm==='pm'?'':' on')+'" data-a="ampm" data-id="am">'+t('am')+'</button><button type="button" class="seg'+(ui.ampm==='pm'?' on':'')+'" data-a="ampm" data-id="pm">'+t('pm')+'</button></div></div><label>'+t('fRem')+'</label><select id="f_rem">'+[['-1','remNone'],['0','remAt'],['10','rem10'],['30','rem30'],['60','rem60']].map(function(o){return opt(o[0],t(o[1]),String(x.remind)===o[0])}).join('')+'</select><label>'+t('fGoal')+'</label><select id="f_goal">'+opt('',t('noGoal'),!x.goalId)+gl.map(function(g){return opt(g.id,LV(g.level)+' · '+g.title,x.goalId===g.id)}).join('')+'</select><label>'+t('fNotes')+'</label><textarea id="f_notes">'+esc(x.notes||'')+'</textarea>'+(x.id?'<a class="cal" target="_blank" rel="noopener" href="'+calLink(x)+'">'+IC.bell+t('cal')+'</a>':'')+'<div class="btns"><button class="save" data-a="st" data-id="'+(x.id||'')+'">'+t('save')+'</button>'+(x.id?'<button class="del" data-a="dt" data-id="'+x.id+'">'+t('del')+'</button>':'')+'<button class="cancel" data-a="close">'+t('cancel')+'</button></div>')}
 function val(id){return document.getElementById(id).value}
 
 document.addEventListener('click',function(e){
@@ -330,6 +338,7 @@ document.addEventListener('click',function(e){
  else if(a==='xt'){confirmDo(t('delTaskQ'),function(){S.tasks=S.tasks.filter(function(y){return y.id!==id});save();render()})}
  else if(a==='fdone'){var fz=S.tasks.find(function(y){return y.id===S.focusId});if(fz)fz.done=true;S.focusId='';save();render()}
  else if(a==='fstop'){S.focusId='';save();render()}
+ else if(a==='ampm'){ui.ampm=id;var box=document.getElementById('f_ampm');if(box){Array.prototype.forEach.call(box.querySelectorAll('.seg'),function(b){if(b.getAttribute('data-id')===id)b.classList.add('on');else b.classList.remove('on')})}}
  else if(a==='flt'){ui.filter=id;render()}
  else if(a==='stat'){ui.tab='today';ui.filter=id;ui.anchor=new Date();ui.menu=false;render();window.scrollTo(0,0)}
  else if(a==='nd'){ui.menu=false;taskForm({title:'',date:id,time:'',goalId:'',remind:'0',notes:''})}
@@ -350,7 +359,8 @@ document.addEventListener('click',function(e){
   else S.goals.push({id:uid(),title:ti,level:lv,period:per,notes:val('f_notes'),done:false});
   save();close();render()}
  else if(a==='st'){var tt2=val('f_title').trim();if(!tt2){document.getElementById('f_title').focus();return}
-  var o={title:tt2,date:val('f_date'),time:val('f_time'),goalId:val('f_goal'),remind:val('f_rem'),notes:val('f_notes')};
+  var tmv=parseTime(val('f_time'),ui.ampm==='pm');
+  var o={title:tt2,date:val('f_date'),time:tmv,goalId:val('f_goal'),remind:val('f_rem'),notes:val('f_notes')};
   if(id){var t3=S.tasks.find(function(y){return y.id===id});Object.assign(t3,o);delete S.fired[id]}
   else S.tasks.push(Object.assign({id:uid(),done:false},o));
   save();close();render()}
