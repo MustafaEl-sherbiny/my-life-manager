@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f6fb">
 <title>My Life Manager</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="11-favicon.png"><link rel="apple-touch-icon" href="9-icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -224,9 +224,6 @@ function render(){
   var inc=S.tasks.filter(function(x){return taskState(x)==='incomplete'}).sort(function(a,b){return a.date.localeCompare(b.date)||byTime(a,b)});
   var od=tt.filter(function(x){return taskState(x)==='overdue'}).sort(byTime),td2=tt.filter(function(x){return taskState(x)==='todo'}).sort(byTime),dd=tt.filter(function(x){return x.done}).sort(byTime);
   html+='<div class="card"><b>'+(tt.length?t('todayProg')+': '+t('of')(n(done),n(tt.length)):t('noneToday'))+'</b>'+(tt.length?'<div class="bar" style="margin-bottom:0"><i style="width:'+Math.round(100*done/tt.length)+'%"></i></div>':'')+'</div>';
-  var fx=S.focusId&&S.tasks.find(function(y){return y.id===S.focusId&&!y.done});
-  var pendT=tt.filter(function(y){return !y.done});
-  html+='<div class="card focus"><b>'+t('focus')+'</b>'+(fx?'<div class="row" style="border:0"><div class="title">'+esc(fx.title)+(fx.time?'<div class="meta">'+IC.clock+esc(fmtTime(fx.time))+'</div>':'')+'</div></div><div class="btns" style="margin-top:6px"><button class="save" data-a="fdone">'+t('finish')+'</button><button class="cancel" data-a="fstop">'+t('stop')+'</button></div>':(pendT.length?'<select id="f_focus" style="margin-top:8px"><option value="">'+t('pick')+'</option>'+pendT.map(function(y){return opt(y.id,y.title,false)}).join('')+'</select>':'<p class="note" style="margin:6px 0 0">'+t('noFocus')+'</p>'))+'</div>';
   html+=chips();
   var grp=function(key,label,arr){arr=arr.filter(passF);return arr.length?'<h2>'+label+' · '+n(arr.length)+'</h2><div class="card">'+arr.map(function(x){return taskRow(x,true)}).join('')+'</div>':''};
   html+=grp('od',t('overdue'),od)+grp('inc',t('incomplete'),inc)+grp('td',t('todayTasks'),td2)+grp('dn',t('done'),dd);
