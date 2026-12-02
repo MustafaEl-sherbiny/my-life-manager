@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f6fb">
 <title>My Life Manager</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="11-favicon.png"><link rel="apple-touch-icon" href="9-icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex S
 body{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font-family:inherit}
 header{padding:calc(16px + env(safe-area-inset-top)) 18px 6px}
-header .app{font-size:11.5px;font-weight:600;color:var(--pri);letter-spacing:.6px;text-transform:uppercase}
+header .app{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.1px;margin-bottom:6px}.logo{display:flex;filter:drop-shadow(0 2px 5px rgba(29,78,216,.28))}
 header h1{margin:2px 0 0;font-size:21px;font-weight:700;letter-spacing:-.2px}
 header .sub{font-size:13px;color:var(--mute);margin-top:1px}
 .nav-period{display:flex;align-items:center;justify-content:space-between;margin-top:10px;background:var(--card);border-radius:var(--r)}
@@ -32,7 +32,7 @@ h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter
 .title{flex:1;min-width:0;font-size:14.5px;line-height:1.4;word-break:break-word}
 .title.done{text-decoration:line-through;color:#8a97ac}
 .meta{font-size:12px;color:var(--mute);font-weight:400}
-.meta.late{color:var(--red)}
+.meta.late{color:var(--red)}.meta.done{text-decoration:line-through;color:#a3aec0}.row .acts{display:flex;flex:none}.act{background:none;border:0;color:#8a97ac;width:40px;height:44px;display:grid;place-items:center}.act svg{width:18px;height:18px}.act.arm{color:#fff;background:var(--red);border-radius:10px}.focus{border:1.5px solid var(--pri);background:var(--soft)}.focus b{color:var(--pri)}
 .edit{background:none;border:0;color:#8a97ac;width:36px;height:40px;flex:none;display:grid;place-items:center}
 .edit svg{width:17px;height:17px}
 .goal .gt{font-weight:600;font-size:15px}
@@ -43,7 +43,7 @@ h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter
 .addlink{background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;min-height:38px;padding:0}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
 .hero{background:var(--pri);color:#fff;border-radius:18px;padding:16px;margin-bottom:var(--s)}
-.hero .big{font-size:30px;font-weight:700;line-height:1.1}
+.hero .big{font-size:22px;font-weight:700;line-height:1.1}
 .hero .lbl{font-size:12.5px;opacity:.85}
 .hero .bar{background:rgba(255,255,255,.25);margin:12px 0 0}
 .hero .bar i{background:#fff}
@@ -86,10 +86,18 @@ a.cal{display:block;text-align:center;margin-top:10px;color:var(--pri);font-weig
 .sheet label,.row .title{text-align:start}
 input[type=date],input[type=time]{text-align:start}
 .lang{display:flex;gap:8px;margin-top:8px}.lang button{flex:1;min-height:44px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:14.5px;font-weight:500}.lang button.on{background:var(--pri);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px;padding-bottom:2px}.chip{flex:none;border:0;background:var(--card);color:var(--mute);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;min-height:36px}.chip.on{background:var(--pri);color:#fff}
+.bd{flex:none;font-size:11px;font-weight:600;border-radius:8px;padding:2px 7px}.bd.overdue{background:#fdeceb;color:var(--red)}.bd.incomplete{background:#fff3df;color:#9a5b00}
+.card.day .dh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}.card.day.istoday{box-shadow:inset 0 0 0 1.5px var(--pri)}.card.day .dh b{font-size:14px}
+.trow{background:var(--bg);border-radius:12px;padding:3px 4px 3px 12px;margin-top:6px;min-height:50px;gap:10px}.trow+.trow{border-top:0}.row.trow{border-top:0}
+html[dir=rtl] .trow{padding:3px 12px 3px 4px}
+.trow .title{font-size:14.5px;font-weight:500}.trow .title.done{font-weight:400}
+.card h2,.card .dh{letter-spacing:0}.card.day{padding:12px 12px 8px}.act{width:38px;height:42px}
+.card:has(>.trow){padding:6px 10px 10px}
 </style>
 </head>
 <body>
-<header><div class="app">My Life Manager</div><h1 id="h1"></h1><div class="sub" id="hsub"></div><div id="hnav"></div></header>
+<header><div class="app"><span class="logo"><svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b7bff"/><stop offset="1" stop-color="#1740b0"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><path d="M382 190A140 140 0 1 0 396 262" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="34" stroke-linecap="round"/><path d="M186 262l54 54 104-124" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>My Life Manager</span></div><h1 id="h1"></h1><div class="sub" id="hsub"></div><div id="hnav"></div></header>
 <main id="main"></main>
 <div id="over"></div>
 <nav class="tabs" id="tabs"></nav>
@@ -104,6 +112,7 @@ week:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1
 month:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 14h1M12 14h1M15.5 14h1M8.5 17h1M12 17h1"/></svg>',
 year:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 5 5.4.7-4 3.7 1 5.4L12 16.1 7.2 18.8l1-5.4-4-3.7 5.4-.7z"/></svg>',
 set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10.5 11v5M13.5 11v5"/></svg>',
 pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>',
 clock:'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
 goal:'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg>',
@@ -116,7 +125,7 @@ en:{home:'Home',today:'Today',week:'Week',month:'Month',year:'Year',set:'Setting
  left:'Left today',late:'Overdue',open:'Open goals',cur:'My current goals',noGoals:'No goals yet. Start with a year goal.',
  overdue:'Overdue',todayTasks:'Today\'s tasks',empty:'An empty day.\nTap + to add a task or a goal.',noGoalsP:function(l){return 'No goals for this period.\nTap + and add a '+l.toLowerCase()+' goal.'},
  goalsOf:function(l){return l+' goals'},
- hello:['Quiet night','Good morning','Good afternoon','Good evening'],greet:function(g){return g+', Mustafa'},
+ incomplete:'Incomplete',done:'Done',all:'All',todo:'To do',addDay:'+ Add task',noTasks:'No tasks',tasksN:function(k){return k+(k==='1'?' task':' tasks')},weekN:function(k){return 'Week '+k},weekTitle:'This week',monthTitle:'This month',yearTitle:'Year goals',focus:'Working on now',finish:'Mark done',stop:'Stop',pick:'Choose what you are working on',noFocus:'Nothing to focus on yet. Add a task for today.',hello:['Quiet night','Good morning','Good afternoon','Good evening'],greet:function(g){return g+', Mustafa'},
  addTaskG:'+ Add task to this goal',newTask:'New task',editTask:'Edit task',newGoal:'New goal',editGoal:'Edit goal',
  fTask:'Task',fTaskPh:'e.g. Send the quote',fGoalPh:'e.g. Deliver my first client video',fTitle:'Title',fLevel:'Level',fDate:'Date (any day inside the period)',fDate2:'Date',fTime:'Time (optional)',fRem:'Reminder',fGoal:'Goal',fNotes:'Notes',
  remNone:'None',remAt:'At the time',rem10:'10 minutes before',rem30:'30 minutes before',rem60:'1 hour before',noGoal:'No goal',
@@ -130,7 +139,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  left:'متبقية اليوم',late:'متأخرة',open:'أهداف مفتوحة',cur:'أهدافي الحالية',noGoals:'لا أهداف بعد. ابدأ بهدف السنة.',
  overdue:'متأخرة',todayTasks:'مهام اليوم',empty:'يوم فاضي.\nاضغط + لإضافة مهمة أو هدف.',noGoalsP:function(l){return 'لا أهداف لهذه الفترة.\nاضغط + وأضف هدف '+l},
  goalsOf:function(l){return 'أهداف '+l},
- hello:['ليلة هادئة','صباح الخير','مساء النور','مساء الخير'],greet:function(g){return g+' يا مصطفى'},
+ incomplete:'لم تكتمل',done:'تمت',all:'الكل',todo:'للتنفيذ',addDay:'+ مهمة',noTasks:'لا مهام',tasksN:function(k){return k+' مهمة'},weekN:function(k){return 'الأسبوع '+k},weekTitle:'هذا الأسبوع',monthTitle:'هذا الشهر',yearTitle:'أهداف السنة',focus:'أشتغل على إيه دلوقتي',finish:'تم',stop:'إيقاف',pick:'اختر ما تعمل عليه الآن',noFocus:'لا شيء للتركيز عليه. أضف مهمة لليوم.',hello:['ليلة هادئة','صباح الخير','مساء النور','مساء الخير'],greet:function(g){return g+' يا مصطفى'},
  addTaskG:'+ مهمة لهذا الهدف',newTask:'مهمة جديدة',editTask:'تعديل المهمة',newGoal:'هدف جديد',editGoal:'تعديل الهدف',
  fTask:'المهمة',fTaskPh:'مثلاً: أرسل عرض السعر',fGoalPh:'مثلاً: أخلص أول فيديو لعميل',fTitle:'العنوان',fLevel:'المستوى',fDate:'التاريخ (أي يوم داخل الفترة)',fDate2:'التاريخ',fTime:'الوقت (اختياري)',fRem:'تذكير',fGoal:'الهدف',fNotes:'ملاحظات',
  remNone:'بدون',remAt:'في الموعد',rem10:'قبل ١٠ دقائق',rem30:'قبل ٣٠ دقيقة',rem60:'قبل ساعة',noGoal:'بدون هدف',
@@ -140,7 +149,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},lang:'اللغة',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
 var KEY='mlm.v1';
 var S=load();
-var ui={tab:'home',anchor:new Date(),menu:false};
+var ui={tab:'home',anchor:new Date(),menu:false,filter:'all'};
 function L(){return TR[S.lang]||TR.en}
 function t(k){var v=L()[k];return v==null?TR.en[k]:v}
 function n(x){return Number(x).toLocaleString(L().loc)}
@@ -169,17 +178,28 @@ function pcs(p){return t('progress')(n(p))}
 function fmtTime(v){if(!v)return'';var p=v.split(':');return new Date(2000,0,1,+p[0],+p[1]).toLocaleTimeString(L().loc,{hour:'numeric',minute:'2-digit'})}
 function goalsFor(level,d){var k=pkey(level,d);return S.goals.filter(function(g){return g.level===level&&g.period===k})}
 
+function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes()}
+function tmin(v){var p=v.split(':');return +p[0]*60+ +p[1]}
+function taskState(x){var tk=ymd(new Date());if(x.done)return 'done';if(x.date&&x.date<tk)return 'incomplete';if(x.date===tk&&x.time&&tmin(x.time)<nowMin())return 'overdue';return 'todo'}
+function badge(st){return (st==='todo'||st==='done')?'':'<span class="bd '+st+'">'+t(st)+'</span>'}
 function taskRow(x,showGoal){
- var today=ymd(new Date());var late=!x.done&&x.date&&x.date<today;
+ var tk=ymd(new Date());var st=taskState(x);
  var g=showGoal&&x.goalId?S.goals.find(function(y){return y.id===x.goalId}):null;
- var meta=[];if(x.date&&x.date!==today)meta.push(esc(dfmt(parse(x.date),{day:'numeric',month:'short'})));if(x.time)meta.push(IC.clock+esc(fmtTime(x.time)));if(g)meta.push(IC.goal+esc(g.title));
- return '<div class="row"><button class="chk'+(x.done?' on':'')+'" data-a="tt" data-id="'+x.id+'" aria-label="'+t('doneAria')+'">'+(x.done?'✓':'')+'</button><div class="title'+(x.done?' done':'')+'">'+esc(x.title)+(meta.length?'<div class="meta'+(late?' late':'')+'">'+meta.join(' &nbsp;·&nbsp; ')+'</div>':'')+'</div><button class="edit" data-a="et" data-id="'+x.id+'" aria-label="edit">'+IC.pen+'</button></div>'}
+ var meta=[];if(x.date&&x.date!==tk&&showGoal)meta.push(esc(dfmt(parse(x.date),{day:'numeric',month:'short'})));if(x.time)meta.push(IC.clock+esc(fmtTime(x.time)));if(g)meta.push(IC.goal+esc(g.title));
+ return '<div class="row trow"><button class="chk'+(x.done?' on':'')+'" data-a="tt" data-id="'+x.id+'" aria-label="'+t('doneAria')+'">'+(x.done?'✓':'')+'</button><div class="title'+(x.done?' done':'')+'">'+esc(x.title)+(meta.length?'<div class="meta'+(st==='overdue'||st==='incomplete'?' late':'')+(x.done?' done':'')+'">'+meta.join(' &nbsp;·&nbsp; ')+'</div>':'')+'</div>'+badge(st)+'<div class="acts"><button class="act" data-a="et" data-id="'+x.id+'" aria-label="edit">'+IC.pen+'</button><button class="act" data-a="xt" data-id="'+x.id+'" aria-label="delete">'+IC.trash+'</button></div></div>'}
 function goalCard(g){
- var ts=goalTasks(g).sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'')});var p=prog(g);
- return '<div class="card goal"><div class="row"><button class="chk'+(g.done?' on':'')+'" data-a="tg" data-id="'+g.id+'" aria-label="'+t('doneAria')+'">'+(g.done?'✓':'')+'</button><div class="title gt">'+esc(g.title)+'<div class="meta">'+LVG(g.level)+' · '+pcs(p)+'</div></div><button class="edit" data-a="eg" data-id="'+g.id+'" aria-label="edit">'+IC.pen+'</button></div><div class="bar"><i style="width:'+p+'%"></i></div>'+
- (ts.length?'<div class="sub-tasks">'+ts.map(function(x){return taskRow(x,false)}).join('')+'</div>':'')+
- '<button class="addlink" data-a="nt" data-id="'+g.id+'">'+t('addTaskG')+'</button></div>'}
+ var nt=goalTasks(g).length,p=prog(g);
+ return '<div class="card goal"><div class="row"><button class="chk'+(g.done?' on':'')+'" data-a="tg" data-id="'+g.id+'" aria-label="'+t('doneAria')+'">'+(g.done?'✓':'')+'</button><div class="title gt">'+esc(g.title)+'<div class="meta">'+LVG(g.level)+' · '+pcs(p)+(nt?' · '+t('tasksN')(n(nt)):'')+'</div></div><button class="edit" data-a="eg" data-id="'+g.id+'" aria-label="edit">'+IC.pen+'</button></div><div class="bar" style="margin-bottom:2px"><i style="width:'+p+'%"></i></div></div>'}
 function br(s){return esc(s).replace(/\n/g,'<br>')}
+function chips(){var fs=['all','incomplete','overdue','done'];return '<div class="chips">'+fs.map(function(f){return '<button class="chip'+(ui.filter===f?' on':'')+'" data-a="flt" data-id="'+f+'">'+t(f==='all'?'all':f)+'</button>'}).join('')+'</div>'}
+function passF(x){return ui.filter==='all'||taskState(x)===ui.filter}
+function byTime(a,b){return (a.time||'99').localeCompare(b.time||'99')}
+function dayBlock(d,showAdd){
+ var k=ymd(d),tk=ymd(new Date()),ts=S.tasks.filter(function(x){return x.date===k}).sort(byTime),shown=ts.filter(passF);
+ if(!showAdd&&!shown.length)return '';
+ var dn=ts.filter(function(x){return x.done}).length;
+ return '<div class="card day'+(k===tk?' istoday':'')+'"><div class="dh"><b>'+dfmt(d,{weekday:'long',day:'numeric',month:'short'})+'</b><span class="meta">'+(ts.length?t('of')(n(dn),n(ts.length)):'')+'</span></div>'+(shown.length?shown.map(function(x){return taskRow(x,true)}).join(''):'<div class="meta" style="padding:6px 0">'+t('noTasks')+'</div>')+(showAdd?'<button class="addlink" data-a="nd" data-id="'+k+'">'+t('addDay')+'</button>':'')+'</div>'}
+function weekDays(d){var a=weekStart(d),r=[];for(var i=0;i<7;i++){var x=new Date(a);x.setDate(a.getDate()+i);r.push(x)}return r}
 
 function render(){
  applyLang();
@@ -199,29 +219,49 @@ function render(){
   html+='<h2>'+t('cur')+'</h2><div class="card" style="padding-top:2px;padding-bottom:2px">'+(lv||'<div class="empty" style="padding:20px">'+t('noGoals')+'</div>')+'</div>';
  }else if(ui.tab==='today'){
   var tk=ymd(now);h1.textContent=t('q');hs.textContent=plabel('day',now);
-  var dg=goalsFor('day',now);var tt=S.tasks.filter(function(x){return x.date===tk});
-  var dgIds=dg.map(function(g){return g.id});
-  var late=S.tasks.filter(function(x){return !x.done&&x.date&&x.date<tk});
-  var done=tt.filter(function(x){return x.done}).length;
+  var dg=goalsFor('day',now);
+  var tt=S.tasks.filter(function(x){return x.date===tk}),done=tt.filter(function(x){return x.done}).length;
+  var inc=S.tasks.filter(function(x){return taskState(x)==='incomplete'}).sort(function(a,b){return a.date.localeCompare(b.date)||byTime(a,b)});
+  var od=tt.filter(function(x){return taskState(x)==='overdue'}).sort(byTime),td2=tt.filter(function(x){return taskState(x)==='todo'}).sort(byTime),dd=tt.filter(function(x){return x.done}).sort(byTime);
   html+='<div class="card"><b>'+(tt.length?t('todayProg')+': '+t('of')(n(done),n(tt.length)):t('noneToday'))+'</b>'+(tt.length?'<div class="bar" style="margin-bottom:0"><i style="width:'+Math.round(100*done/tt.length)+'%"></i></div>':'')+'</div>';
-  var ctx=['week','month','year'].map(function(l){var gs=goalsFor(l,now);return gs.length?'<div><b>'+LVG(l)+':</b> '+gs.map(function(g){return esc(g.title)+' ('+pcs(prog(g))+')'}).join(', ')+'</div>':''}).join('');
-  if(ctx)html+='<div class="card note" style="margin-top:0;color:var(--ink)">'+ctx+'</div>';
-  if(late.length)html+='<h2>'+t('overdue')+'</h2><div class="card">'+late.map(function(x){return taskRow(x,true)}).join('')+'</div>';
-  dg.forEach(function(g){html+=goalCard(g)});
-  var loose=tt.filter(function(x){return !x.goalId||dgIds.indexOf(x.goalId)<0});
-  if(loose.length)html+='<h2>'+t('todayTasks')+'</h2><div class="card">'+loose.sort(function(a,b){return (a.time||'99').localeCompare(b.time||'99')}).map(function(x){return taskRow(x,true)}).join('')+'</div>';
-  if(!dg.length&&!loose.length&&!late.length)html+='<div class="empty">'+br(t('empty'))+'</div>';
- }else if(ui.tab==='set'){
-  h1.textContent=t('set');hs.textContent='';html=settings();
+  var fx=S.focusId&&S.tasks.find(function(y){return y.id===S.focusId&&!y.done});
+  var pendT=tt.filter(function(y){return !y.done});
+  html+='<div class="card focus"><b>'+t('focus')+'</b>'+(fx?'<div class="row" style="border:0"><div class="title">'+esc(fx.title)+(fx.time?'<div class="meta">'+IC.clock+esc(fmtTime(fx.time))+'</div>':'')+'</div></div><div class="btns" style="margin-top:6px"><button class="save" data-a="fdone">'+t('finish')+'</button><button class="cancel" data-a="fstop">'+t('stop')+'</button></div>':(pendT.length?'<select id="f_focus" style="margin-top:8px"><option value="">'+t('pick')+'</option>'+pendT.map(function(y){return opt(y.id,y.title,false)}).join('')+'</select>':'<p class="note" style="margin:6px 0 0">'+t('noFocus')+'</p>'))+'</div>';
+  html+=chips();
+  var grp=function(key,label,arr){arr=arr.filter(passF);return arr.length?'<h2>'+label+' · '+n(arr.length)+'</h2><div class="card">'+arr.map(function(x){return taskRow(x,true)}).join('')+'</div>':''};
+  html+=grp('od',t('overdue'),od)+grp('inc',t('incomplete'),inc)+grp('td',t('todayTasks'),td2)+grp('dn',t('done'),dd);
+  if(dg.length&&ui.filter==='all'){html+='<h2>'+LVG('day')+'</h2>'+dg.map(goalCard).join('')}
+  if(!od.length&&!inc.length&&!td2.length&&!dd.length)html+='<div class="empty">'+br(t('empty'))+'</div>';
+  html+='<button class="addlink" style="margin-top:4px" data-a="nd" data-id="'+tk+'">'+t('addDay')+'</button>';
+ }else if(ui.tab==='week'){
+  h1.textContent=t('weekTitle');hs.textContent='';
+  hn.innerHTML=navP('week');
+  html+=chips();
+  html+=weekDays(ui.anchor).map(function(d){return dayBlock(d,true)}).join('');
+  var wg=goalsFor('week',ui.anchor);
+  if(wg.length&&ui.filter==='all')html+='<h2>'+LVG('week')+'</h2>'+wg.map(goalCard).join('');
+ }else if(ui.tab==='month'){
+  h1.textContent=t('monthTitle');hs.textContent='';
+  hn.innerHTML=navP('month');
+  var y0=ui.anchor.getFullYear(),m0=ui.anchor.getMonth(),first=new Date(y0,m0,1),last=new Date(y0,m0+1,0),ws=weekStart(first),wi=0;
+  while(ws<=last){var days=weekDays(ws).filter(function(d){return d.getMonth()===m0}),wend=new Date(ws);wend.setDate(ws.getDate()+6);wi++;
+   var body=days.map(function(d){return dayBlock(d,false)}).join('');var cnt=0;days.forEach(function(d){cnt+=S.tasks.filter(function(x){return x.date===ymd(d)}).length});
+   html+='<h2>'+t('weekN')(n(wi))+' · '+dfmt(days[0],{day:'numeric',month:'short'})+' – '+dfmt(days[days.length-1],{day:'numeric',month:'short'})+' · '+t('tasksN')(n(cnt))+'</h2>'+(body||'<div class="card meta">'+t('noTasks')+'</div>');
+   ws=new Date(ws);ws.setDate(ws.getDate()+7)}
+  var mg=goalsFor('month',ui.anchor);
+  if(mg.length)html='<h2>'+LVG('month')+'</h2>'+mg.map(goalCard).join('')+html;
+ }else if(ui.tab==='year'){
+  h1.textContent=t('yearTitle');hs.textContent='';
+  hn.innerHTML=navP('year');
+  var yg=goalsFor('year',ui.anchor);
+  html=yg.length?yg.map(goalCard).join(''):'<div class="empty">'+br(t('noGoalsP')(LV('year')))+'</div>';
  }else{
-  var l=ui.tab;h1.textContent=t('goalsOf')(LV(l));hs.textContent='';
-  hn.innerHTML='<div class="nav-period"><button data-a="nx" data-id="-1" aria-label="prev" style="'+(S.lang==='ar'?'transform:scaleX(-1)':'')+'">'+IC.chev+'</button><span>'+plabel(l,ui.anchor)+'</span><button data-a="nx" data-id="1" aria-label="next" style="'+(S.lang==='ar'?'':'transform:scaleX(-1)')+'">'+IC.chev+'</button></div>';
-  var gs=goalsFor(l,ui.anchor);
-  html=gs.length?gs.map(goalCard).join(''):'<div class="empty">'+br(t('noGoalsP')(LV(l)))+'</div>';
+  h1.textContent=t('set');hs.textContent='';html=settings();
  }
  m.innerHTML=html;
  document.getElementById('menuHost').innerHTML=ui.menu?'<div class="menu"><button data-a="newtask">+ '+t('newTask')+'</button><button data-a="newgoal">+ '+t('newGoal')+'</button></div>':'';
 }
+function navP(l){return '<div class="nav-period"><button data-a="nx" data-id="-1" aria-label="prev" style="'+(S.lang==='ar'?'transform:scaleX(-1)':'')+'">'+IC.chev+'</button><span>'+plabel(l,ui.anchor)+'</span><button data-a="nx" data-id="1" aria-label="next" style="'+(S.lang==='ar'?'':'transform:scaleX(-1)')+'">'+IC.chev+'</button></div>'}
 function settings(){
  var p=('Notification' in window)?Notification.permission:t('unsupported');
  return '<div class="card"><b>'+t('lang')+'</b><div class="lang"><button data-a="lang" data-id="en" class="'+(S.lang==='en'?'on':'')+'">English</button><button data-a="lang" data-id="ar" class="'+(S.lang==='ar'?'on':'')+'">العربية</button></div></div>'+
@@ -232,6 +272,7 @@ function settings(){
 function sheet(inner){document.getElementById('over').innerHTML='<div class="scrim" data-a="scrim"><div class="sheet">'+inner+'</div></div>'}
 function close(){document.getElementById('over').innerHTML=''}
 function opt(v,tx,sel){return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(tx)+'</option>'}
+function defDate(){var d=new Date();if(ui.tab==='week'){var w=weekDays(ui.anchor);return pkey('week',d)===pkey('week',ui.anchor)?d:w[0]}if(ui.tab==='month'||ui.tab==='year')return pkey('month',d)===pkey('month',ui.anchor)?d:new Date(ui.anchor.getFullYear(),ui.anchor.getMonth(),1);return d}
 function isForm(){return ui.tab==='today'||ui.tab==='set'||ui.tab==='home'}
 function goalForm(g,level){
  g=g||{level:level||(isForm()?'day':ui.tab),title:'',notes:''};
@@ -243,7 +284,7 @@ function calLink(x){
  else{var nx=parse(x.date);nx.setDate(nx.getDate()+1);dates=d+'/'+ymd(nx).replace(/-/g,'')}
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.title)+'&dates='+dates+'&details='+encodeURIComponent((x.notes||'')+' - My Life Manager')}
 function taskForm(x){
- x=x||{title:'',date:ymd(isForm()?new Date():ui.anchor),time:'',goalId:'',remind:'0',notes:''};
+ x=x||{title:'',date:ymd(defDate()),time:'',goalId:'',remind:'0',notes:''};
  var gl=S.goals.slice().sort(function(a,b){return a.level.localeCompare(b.level)||a.period.localeCompare(b.period)});
  sheet('<h3>'+(x.id?t('editTask'):t('newTask'))+'</h3><label>'+t('fTask')+'</label><input id="f_title" value="'+esc(x.title)+'" placeholder="'+t('fTaskPh')+'"><label>'+t('fDate2')+'</label><input type="date" id="f_date" value="'+esc(x.date||'')+'"><label>'+t('fTime')+'</label><input type="time" id="f_time" value="'+esc(x.time||'')+'"><label>'+t('fRem')+'</label><select id="f_rem">'+[['-1','remNone'],['0','remAt'],['10','rem10'],['30','rem30'],['60','rem60']].map(function(o){return opt(o[0],t(o[1]),String(x.remind)===o[0])}).join('')+'</select><label>'+t('fGoal')+'</label><select id="f_goal">'+opt('',t('noGoal'),!x.goalId)+gl.map(function(g){return opt(g.id,LV(g.level)+' · '+g.title,x.goalId===g.id)}).join('')+'</select><label>'+t('fNotes')+'</label><textarea id="f_notes">'+esc(x.notes||'')+'</textarea>'+(x.id?'<a class="cal" target="_blank" rel="noopener" href="'+calLink(x)+'">'+IC.bell+t('cal')+'</a>':'')+'<div class="btns"><button class="save" data-a="st" data-id="'+(x.id||'')+'">'+t('save')+'</button>'+(x.id?'<button class="del" data-a="dt" data-id="'+x.id+'">'+t('del')+'</button>':'')+'<button class="cancel" data-a="close">'+t('cancel')+'</button></div>')}
 function val(id){return document.getElementById(id).value}
@@ -251,7 +292,12 @@ function val(id){return document.getElementById(id).value}
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a,id=b.dataset.id;
  if(a==='scrim'){if(e.target===b)close();return}
- if(a==='tab'){ui.tab=id;ui.anchor=new Date();ui.menu=false;render();window.scrollTo(0,0)}
+ if(a==='tab'){ui.tab=id;ui.filter='all';ui.anchor=new Date();ui.menu=false;render();window.scrollTo(0,0)}
+ else if(a==='xt'){if(!b.classList.contains('arm')){b.classList.add('arm');setTimeout(function(){b.classList.remove('arm')},3000);return}S.tasks=S.tasks.filter(function(y){return y.id!==id});save();render()}
+ else if(a==='fdone'){var fz=S.tasks.find(function(y){return y.id===S.focusId});if(fz)fz.done=true;S.focusId='';save();render()}
+ else if(a==='fstop'){S.focusId='';save();render()}
+ else if(a==='flt'){ui.filter=id;render()}
+ else if(a==='nd'){ui.menu=false;taskForm({title:'',date:id,time:'',goalId:'',remind:'0',notes:''})}
  else if(a==='lang'){S.lang=id;save();render()}
  else if(a==='nx'){ui.anchor=shift(ui.tab,ui.anchor,+id);render()}
  else if(a==='tt'){var x=S.tasks.find(function(y){return y.id===id});x.done=!x.done;save();render()}
@@ -280,7 +326,7 @@ document.addEventListener('click',function(e){
  else if(a==='exp'){var blob=new Blob([JSON.stringify(S)],{type:'application/json'});var l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='my-life-manager-backup-'+ymd(new Date())+'.json';l.click()}
 });
 document.getElementById('fab').onclick=function(){ui.menu=!ui.menu;render()};
-document.addEventListener('change',function(e){if(e.target.id==='imp'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.goals||!d.tasks)throw 0;d.fired=d.fired||{};d.lang=d.lang||S.lang;S=d;save();render();toast(t('restored'))}catch(x){toast(t('badFile'))}};r.readAsText(f)}});
+document.addEventListener('change',function(e){if(e.target.id==='f_focus'){S.focusId=e.target.value;save();render();return}if(e.target.id==='imp'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.goals||!d.tasks)throw 0;d.fired=d.fired||{};d.lang=d.lang||S.lang;S=d;save();render();toast(t('restored'))}catch(x){toast(t('badFile'))}};r.readAsText(f)}});
 function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},6000);d.onclick=function(){d.remove()}}
 function check(){var now=Date.now(),ch=false;S.tasks.forEach(function(x){
  if(x.done||!x.date||!x.time||String(x.remind)==='-1'||S.fired[x.id])return;
