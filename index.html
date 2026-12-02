@@ -154,7 +154,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='7.16',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='7.17',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -170,6 +170,7 @@ function applyTheme(){
  var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',dark?'#0b1220':p);
 }
 var S=load();
+(function(){try{var had=S.goals&&S.goals.some(function(g){return g.level==='day'});if(had){var ids={};S.goals.forEach(function(g){if(g.level==='day')ids[g.id]=1});S.goals=S.goals.filter(function(g){return g.level!=='day'});(S.tasks||[]).forEach(function(t){if(t.goalId&&ids[t.goalId])delete t.goalId});save()}}catch(e){}})();
 var ui={tab:'home',anchor:new Date(),menu:false,filter:'all'};
 function L(){return TR[S.lang]||TR.en}
 function t(k){var v=L()[k];return v==null?TR.en[k]:v}
@@ -253,8 +254,6 @@ function render(){
   var tt=S.tasks.filter(function(x){return x.date===tk}),done=tt.filter(function(x){return x.done}).length;
   var od=S.tasks.filter(overdue).sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||byTime(a,b)});
   var td2=tt.filter(function(x){return !x.done&&!overdue(x)}).sort(byTime),dd=tt.filter(function(x){return x.done}).sort(byTime);
-  var dg=goalsFor('day',now);
-  if(dg.length)html+='<h2>'+t('g_day')+'</h2>'+dg.map(goalCard).join('')+'<button class="addlink" style="margin:2px 0 8px" data-a="ngl" data-id="day"><i class="pl">+</i><span>'+t('addGoalP')(t('d_day'))+'</span></button>';
   html+='<div class="card"><b>'+(tt.length?t('todayProg')+': '+t('of')(n(done),n(tt.length)):t('noneToday'))+'</b>'+(tt.length?'<div class="bar" style="margin-bottom:0"><i style="width:'+Math.round(100*done/tt.length)+'%"></i></div>':'')+'</div>';
   html+=chips();
   var grp=function(key,label,arr){arr=arr.filter(passF);return arr.length?'<h2>'+label+' · '+n(arr.length)+'</h2><div class="card">'+arr.map(function(x){return taskRow(x,true)}).join('')+'</div>':''};
@@ -310,9 +309,9 @@ function opt(v,tx,sel){return '<option value="'+esc(v)+'"'+(sel?' selected':'')+
 function defDate(){var d=new Date();if(ui.tab==='week'){var w=weekDays(ui.anchor);return pkey('week',d)===pkey('week',ui.anchor)?d:w[0]}if(ui.tab==='month'||ui.tab==='year')return pkey('month',d)===pkey('month',ui.anchor)?d:new Date(ui.anchor.getFullYear(),ui.anchor.getMonth(),1);return d}
 function isForm(){return ui.tab==='today'||ui.tab==='set'||ui.tab==='home'}
 function goalForm(g,level){
- g=g||{level:level||(isForm()?'day':ui.tab),title:'',notes:''};
- var base=g.id?(g.level==='day'||g.level==='week'?parse(g.period):g.level==='month'?parse(g.period+'-01'):new Date(+g.period,0,1)):(isForm()?new Date():ui.anchor);
- sheet('<h3>'+(g.id?t('editGoal'):t('newGoal'))+'</h3><label>'+t('fTitle')+'</label><input id="f_title" value="'+esc(g.title)+'" placeholder="'+t('fGoalPh')+'"><label>'+t('fLevel')+'</label><select id="f_level">'+['day','week','month','year'].map(function(l){return opt(l,LV(l),g.level===l)}).join('')+'</select><label>'+t('fDate')+'</label><input type="date" id="f_date" value="'+ymd(base)+'"><label>'+t('fNotes')+'</label><textarea id="f_notes">'+esc(g.notes||'')+'</textarea><div class="btns"><button class="save" data-a="sg" data-id="'+(g.id||'')+'">'+t('save')+'</button>'+(g.id?'<button class="del" data-a="dg" data-id="'+g.id+'">'+t('del')+'</button>':'')+'<button class="cancel" data-a="close">'+t('cancel')+'</button></div>')}
+ g=g||{level:(level==='week'||level==='month'||level==='year')?level:(isForm()?'week':ui.tab),title:'',notes:''};
+ var base=g.id?(g.level==='week'?parse(g.period):g.level==='month'?parse(g.period+'-01'):new Date(+g.period,0,1)):(isForm()?new Date():ui.anchor);
+ sheet('<h3>'+(g.id?t('editGoal'):t('newGoal'))+'</h3><label>'+t('fTitle')+'</label><input id="f_title" value="'+esc(g.title)+'" placeholder="'+t('fGoalPh')+'"><label>'+t('fLevel')+'</label><select id="f_level">'+['week','month','year'].map(function(l){return opt(l,LV(l),g.level===l)}).join('')+'</select><label>'+t('fDate')+'</label><input type="date" id="f_date" value="'+ymd(base)+'"><label>'+t('fNotes')+'</label><textarea id="f_notes">'+esc(g.notes||'')+'</textarea><div class="btns"><button class="save" data-a="sg" data-id="'+(g.id||'')+'">'+t('save')+'</button>'+(g.id?'<button class="del" data-a="dg" data-id="'+g.id+'">'+t('del')+'</button>':'')+'<button class="cancel" data-a="close">'+t('cancel')+'</button></div>')}
 function calLink(x){
  if(!x.date)return '';var d=x.date.replace(/-/g,''),dates;
  if(x.time){var s=d+'T'+x.time.replace(':','')+'00';var e=parse(x.date);var p=x.time.split(':');e.setHours(+p[0],+p[1]+30);dates=s+'/'+ymd(e).replace(/-/g,'')+'T'+pad(e.getHours())+pad(e.getMinutes())+'00'}
@@ -320,7 +319,7 @@ function calLink(x){
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.title)+'&dates='+dates+'&details='+encodeURIComponent((x.notes||'')+' - My Life Manager')}
 function taskForm(x){
  x=x||{title:'',date:ymd(defDate()),time:'',goalId:'',remind:'0',notes:''};
- var gl=S.goals.slice().sort(function(a,b){return a.level.localeCompare(b.level)||a.period.localeCompare(b.period)});
+ var gl=S.goals.filter(function(g){return g.level!=='day'}).sort(function(a,b){return a.level.localeCompare(b.level)||a.period.localeCompare(b.period)});
  sheet('<h3>'+(x.id?t('editTask'):t('newTask'))+'</h3><label>'+t('fTask')+'</label><input id="f_title" value="'+esc(x.title)+'" placeholder="'+t('fTaskPh')+'"><label>'+t('fDate2')+'</label><input type="date" id="f_date" value="'+esc(x.date||'')+'"><label>'+t('fTime')+'</label><input type="time" id="f_time" value="'+esc(x.time||'')+'"><label>'+t('fRem')+'</label><select id="f_rem">'+[['-1','remNone'],['0','remAt'],['10','rem10'],['30','rem30'],['60','rem60']].map(function(o){return opt(o[0],t(o[1]),String(x.remind)===o[0])}).join('')+'</select><label>'+t('fGoal')+'</label><select id="f_goal">'+opt('',t('noGoal'),!x.goalId)+gl.map(function(g){return opt(g.id,LV(g.level)+' · '+g.title,x.goalId===g.id)}).join('')+'</select><label>'+t('fNotes')+'</label><textarea id="f_notes">'+esc(x.notes||'')+'</textarea>'+(x.id?'<a class="cal" target="_blank" rel="noopener" href="'+calLink(x)+'">'+IC.bell+t('cal')+'</a>':'')+'<div class="btns"><button class="save" data-a="st" data-id="'+(x.id||'')+'">'+t('save')+'</button>'+(x.id?'<button class="del" data-a="dt" data-id="'+x.id+'">'+t('del')+'</button>':'')+'<button class="cancel" data-a="close">'+t('cancel')+'</button></div>')}
 function val(id){return document.getElementById(id).value}
 
@@ -340,7 +339,7 @@ document.addEventListener('click',function(e){
  else if(a==='tg'){var g=S.goals.find(function(y){return y.id===id});g.done=!g.done;save();render()}
  else if(a==='et')taskForm(S.tasks.find(function(y){return y.id===id}));
  else if(a==='eg')goalForm(S.goals.find(function(y){return y.id===id}));
- else if(a==='nt'){ui.menu=false;var g2=S.goals.find(function(y){return y.id===id});taskForm({title:'',date:g2.level==='day'?g2.period:ymd((ui.tab==='today'||ui.tab==='home')?new Date():(g2.level==='week'?parse(g2.period):ui.anchor)),time:'',goalId:id,remind:'0',notes:''})}
+ else if(a==='nt'){ui.menu=false;var g2=S.goals.find(function(y){return y.id===id});taskForm({title:'',date:ymd((ui.tab==='today'||ui.tab==='home')?new Date():(g2.level==='week'?parse(g2.period):ui.anchor)),time:'',goalId:id,remind:'0',notes:''})}
  else if(a==='newtask'){ui.menu=false;render();taskForm()}
  else if(a==='newgoal'){ui.menu=false;render();goalForm()}
  else if(a==='ngl'){ui.menu=false;goalForm(null,id)}
