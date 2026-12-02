@@ -40,7 +40,7 @@ h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter
 .bar{height:5px;background:var(--soft);border-radius:3px;overflow:hidden;margin:6px 0 8px}
 .bar i{display:block;height:100%;background:var(--pri);border-radius:3px}
 .sub-tasks{margin-top:2px;border-top:1px solid var(--line)}
-.addlink{background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;min-height:38px;padding:0}
+.addlink{background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;min-height:38px;padding:0;display:inline-flex;align-items:center;gap:5px}.pl{font-style:normal;font-weight:700}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
 .hero{background:var(--pri);color:#fff;border-radius:18px;padding:16px;margin-bottom:var(--s)}
 .hero .big{font-size:22px;font-weight:700;line-height:1.1}
@@ -63,7 +63,7 @@ nav.tabs button svg{width:21px;height:21px}
 nav.tabs button.on{color:var(--pri);font-weight:600}
 .fab{position:fixed;right:16px;bottom:calc(70px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:18px;background:var(--pri);color:#fff;border:0;font-size:28px;box-shadow:0 6px 16px rgba(29,78,216,.35);z-index:6;line-height:1}
 .menu{position:fixed;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:6}
-.menu button{background:#fff;border:0;border-radius:14px;padding:11px 18px;font-size:14.5px;font-weight:500;box-shadow:0 4px 14px rgba(13,27,46,.16);min-height:44px;color:var(--ink)}
+.menu button{display:flex;align-items:center;gap:7px;background:#fff;border:0;border-radius:14px;padding:11px 18px;font-size:14.5px;font-weight:500;box-shadow:0 4px 14px rgba(13,27,46,.16);min-height:44px;color:var(--ink)}
 .scrim{position:fixed;inset:0;background:rgba(13,27,46,.4);z-index:8;display:flex;align-items:flex-end}
 .sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
 .sheet h3{margin:0 0 6px;font-size:17px}
@@ -125,7 +125,7 @@ en:{home:'Home',today:'Today',week:'Week',month:'Month',year:'Year',set:'Setting
  left:'Left today',late:'Overdue',open:'Open goals',cur:'My current goals',noGoals:'No goals yet. Start with a year goal.',
  overdue:'Overdue',todayTasks:'Today\'s tasks',empty:'An empty day.\nTap + to add a task or a goal.',noGoalsP:function(l){return 'No goals for this period.\nTap + and add a '+l.toLowerCase()+' goal.'},
  goalsOf:function(l){return l+' goals'},
- incomplete:'Incomplete',done:'Done',all:'All',todo:'To do',addDay:'+ Add task',noTasks:'No tasks',tasksN:function(k){return k+(k==='1'?' task':' tasks')},weekN:function(k){return 'Week '+k},weekTitle:'This week',monthTitle:'This month',yearTitle:'Year goals',focus:'Working on now',finish:'Mark done',stop:'Stop',pick:'Choose what you are working on',noFocus:'Nothing to focus on yet. Add a task for today.',hello:['Quiet night','Good morning','Good afternoon','Good evening'],greet:function(g){return g+', Mustafa'},
+ incomplete:'Incomplete',done:'Done',all:'All',todo:'To do',addDay:'Add task',noTasks:'No tasks',tasksN:function(k){return k+(k==='1'?' task':' tasks')},weekN:function(k){return 'Week '+k},weekTitle:'This week',monthTitle:'This month',yearTitle:'Year goals',focus:'Working on now',finish:'Mark done',stop:'Stop',pick:'Choose what you are working on',noFocus:'Nothing to focus on yet. Add a task for today.',hello:['Quiet night','Good morning','Good afternoon','Good evening'],greet:function(g){return g+', Mustafa'},
  addTaskG:'+ Add task to this goal',newTask:'New task',editTask:'Edit task',newGoal:'New goal',editGoal:'Edit goal',
  fTask:'Task',fTaskPh:'e.g. Send the quote',fGoalPh:'e.g. Deliver my first client video',fTitle:'Title',fLevel:'Level',fDate:'Date (any day inside the period)',fDate2:'Date',fTime:'Time (optional)',fRem:'Reminder',fGoal:'Goal',fNotes:'Notes',
  remNone:'None',remAt:'At the time',rem10:'10 minutes before',rem30:'30 minutes before',rem60:'1 hour before',noGoal:'No goal',
@@ -139,7 +139,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  left:'متبقية اليوم',late:'متأخرة',open:'أهداف مفتوحة',cur:'أهدافي الحالية',noGoals:'لا أهداف بعد. ابدأ بهدف السنة.',
  overdue:'متأخرة',todayTasks:'مهام اليوم',empty:'يوم فاضي.\nاضغط + لإضافة مهمة أو هدف.',noGoalsP:function(l){return 'لا أهداف لهذه الفترة.\nاضغط + وأضف هدف '+l},
  goalsOf:function(l){return 'أهداف '+l},
- incomplete:'لم تكتمل',done:'تمت',all:'الكل',todo:'للتنفيذ',addDay:'+ مهمة',noTasks:'لا مهام',tasksN:function(k){return k+' مهمة'},weekN:function(k){return 'الأسبوع '+k},weekTitle:'هذا الأسبوع',monthTitle:'هذا الشهر',yearTitle:'أهداف السنة',focus:'أشتغل على إيه دلوقتي',finish:'تم',stop:'إيقاف',pick:'اختر ما تعمل عليه الآن',noFocus:'لا شيء للتركيز عليه. أضف مهمة لليوم.',hello:['ليلة هادئة','صباح الخير','مساء النور','مساء الخير'],greet:function(g){return g+' يا مصطفى'},
+ incomplete:'لم تكتمل',done:'تمت',all:'الكل',todo:'للتنفيذ',addDay:'مهمة',noTasks:'لا مهام',tasksN:function(k){return k+' مهمة'},weekN:function(k){return 'الأسبوع '+k},weekTitle:'هذا الأسبوع',monthTitle:'هذا الشهر',yearTitle:'أهداف السنة',focus:'أشتغل على إيه دلوقتي',finish:'تم',stop:'إيقاف',pick:'اختر ما تعمل عليه الآن',noFocus:'لا شيء للتركيز عليه. أضف مهمة لليوم.',hello:['ليلة هادئة','صباح الخير','مساء النور','مساء الخير'],greet:function(g){return g+' يا مصطفى'},
  addTaskG:'+ مهمة لهذا الهدف',newTask:'مهمة جديدة',editTask:'تعديل المهمة',newGoal:'هدف جديد',editGoal:'تعديل الهدف',
  fTask:'المهمة',fTaskPh:'مثلاً: أرسل عرض السعر',fGoalPh:'مثلاً: أخلص أول فيديو لعميل',fTitle:'العنوان',fLevel:'المستوى',fDate:'التاريخ (أي يوم داخل الفترة)',fDate2:'التاريخ',fTime:'الوقت (اختياري)',fRem:'تذكير',fGoal:'الهدف',fNotes:'ملاحظات',
  remNone:'بدون',remAt:'في الموعد',rem10:'قبل ١٠ دقائق',rem30:'قبل ٣٠ دقيقة',rem60:'قبل ساعة',noGoal:'بدون هدف',
@@ -198,7 +198,7 @@ function dayBlock(d,showAdd){
  var k=ymd(d),tk=ymd(new Date()),ts=S.tasks.filter(function(x){return x.date===k}).sort(byTime),shown=ts.filter(passF);
  if(!showAdd&&!shown.length)return '';
  var dn=ts.filter(function(x){return x.done}).length;
- return '<div class="card day'+(k===tk?' istoday':'')+'"><div class="dh"><b>'+dfmt(d,{weekday:'long',day:'numeric',month:'short'})+'</b><span class="meta">'+(ts.length?t('of')(n(dn),n(ts.length)):'')+'</span></div>'+(shown.length?shown.map(function(x){return taskRow(x,true)}).join(''):'<div class="meta" style="padding:6px 0">'+t('noTasks')+'</div>')+(showAdd?'<button class="addlink" data-a="nd" data-id="'+k+'">'+t('addDay')+'</button>':'')+'</div>'}
+ return '<div class="card day'+(k===tk?' istoday':'')+'"><div class="dh"><b>'+dfmt(d,{weekday:'long',day:'numeric',month:'short'})+'</b><span class="meta">'+(ts.length?t('of')(n(dn),n(ts.length)):'')+'</span></div>'+(shown.length?shown.map(function(x){return taskRow(x,true)}).join(''):'<div class="meta" style="padding:6px 0">'+t('noTasks')+'</div>')+(showAdd?'<button class="addlink" data-a="nd" data-id="'+k+'"><i class="pl">+</i><span>'+t('addDay')+'</span></button>':'')+'</div>'}
 function weekDays(d){var a=weekStart(d),r=[];for(var i=0;i<7;i++){var x=new Date(a);x.setDate(a.getDate()+i);r.push(x)}return r}
 
 function render(){
@@ -219,7 +219,6 @@ function render(){
   html+='<h2>'+t('cur')+'</h2><div class="card" style="padding-top:2px;padding-bottom:2px">'+(lv||'<div class="empty" style="padding:20px">'+t('noGoals')+'</div>')+'</div>';
  }else if(ui.tab==='today'){
   var tk=ymd(now);h1.textContent=t('q');hs.textContent=plabel('day',now);
-  var dg=goalsFor('day',now);
   var tt=S.tasks.filter(function(x){return x.date===tk}),done=tt.filter(function(x){return x.done}).length;
   var inc=S.tasks.filter(function(x){return taskState(x)==='incomplete'}).sort(function(a,b){return a.date.localeCompare(b.date)||byTime(a,b)});
   var od=tt.filter(function(x){return taskState(x)==='overdue'}).sort(byTime),td2=tt.filter(function(x){return taskState(x)==='todo'}).sort(byTime),dd=tt.filter(function(x){return x.done}).sort(byTime);
@@ -227,9 +226,8 @@ function render(){
   html+=chips();
   var grp=function(key,label,arr){arr=arr.filter(passF);return arr.length?'<h2>'+label+' · '+n(arr.length)+'</h2><div class="card">'+arr.map(function(x){return taskRow(x,true)}).join('')+'</div>':''};
   html+=grp('od',t('overdue'),od)+grp('inc',t('incomplete'),inc)+grp('td',t('todayTasks'),td2)+grp('dn',t('done'),dd);
-  if(dg.length&&ui.filter==='all'){html+='<h2>'+LVG('day')+'</h2>'+dg.map(goalCard).join('')}
   if(!od.length&&!inc.length&&!td2.length&&!dd.length)html+='<div class="empty">'+br(t('empty'))+'</div>';
-  html+='<button class="addlink" style="margin-top:4px" data-a="nd" data-id="'+tk+'">'+t('addDay')+'</button>';
+  html+='<button class="addlink" style="margin-top:4px" data-a="nd" data-id="'+tk+'"><i class="pl">+</i><span>'+t('addDay')+'</span></button>';
  }else if(ui.tab==='week'){
   h1.textContent=t('weekTitle');hs.textContent='';
   hn.innerHTML=navP('week');
@@ -246,7 +244,7 @@ function render(){
    html+='<h2>'+t('weekN')(n(wi))+' · '+dfmt(days[0],{day:'numeric',month:'short'})+' – '+dfmt(days[days.length-1],{day:'numeric',month:'short'})+' · '+t('tasksN')(n(cnt))+'</h2>'+(body||'<div class="card meta">'+t('noTasks')+'</div>');
    ws=new Date(ws);ws.setDate(ws.getDate()+7)}
   var mg=goalsFor('month',ui.anchor);
-  if(mg.length)html='<h2>'+LVG('month')+'</h2>'+mg.map(goalCard).join('')+html;
+  if(mg.length)html+='<h2>'+LVG('month')+'</h2>'+mg.map(goalCard).join('');
  }else if(ui.tab==='year'){
   h1.textContent=t('yearTitle');hs.textContent='';
   hn.innerHTML=navP('year');
@@ -256,7 +254,7 @@ function render(){
   h1.textContent=t('set');hs.textContent='';html=settings();
  }
  m.innerHTML=html;
- document.getElementById('menuHost').innerHTML=ui.menu?'<div class="menu"><button data-a="newtask">+ '+t('newTask')+'</button><button data-a="newgoal">+ '+t('newGoal')+'</button></div>':'';
+ document.getElementById('menuHost').innerHTML=ui.menu?'<div class="menu"><button data-a="newtask"><i class="pl">+</i><span>'+t('newTask')+'</span></button><button data-a="newgoal"><i class="pl">+</i><span>'+t('newGoal')+'</span></button></div>':'';
 }
 function navP(l){return '<div class="nav-period"><button data-a="nx" data-id="-1" aria-label="prev" style="'+(S.lang==='ar'?'transform:scaleX(-1)':'')+'">'+IC.chev+'</button><span>'+plabel(l,ui.anchor)+'</span><button data-a="nx" data-id="1" aria-label="next" style="'+(S.lang==='ar'?'':'transform:scaleX(-1)')+'">'+IC.chev+'</button></div>'}
 function settings(){
