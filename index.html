@@ -40,7 +40,7 @@ h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter
 .bar{height:5px;background:var(--soft);border-radius:3px;overflow:hidden;margin:6px 0 8px}
 .bar i{display:block;height:100%;background:var(--pri);border-radius:3px}
 .sub-tasks{margin-top:2px;border-top:1px solid var(--line)}
-.addlink{background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;min-height:38px;padding:0;display:inline-flex;align-items:center;gap:5px}.pl{font-style:normal;font-weight:700}
+.ver{text-align:center;color:#8a97ac;font-size:11.5px;letter-spacing:.2px;margin:16px 0 6px}.addlink{background:none;border:0;color:var(--pri);font-weight:600;font-size:13px;min-height:38px;padding:0;display:inline-flex;align-items:center;gap:5px}.pl{font-style:normal;font-weight:700}
 .empty{text-align:center;color:var(--mute);padding:36px 10px}
 .hero{background:var(--pri);color:#fff;border-radius:18px;padding:16px;margin-bottom:var(--s)}
 .hero .big{font-size:22px;font-weight:700;line-height:1.1}
@@ -147,7 +147,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},lang:'اللغة',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';
+var KEY='mlm.v1';var APP_V='5.1',APP_D=new Date(2026,11,2);
 var S=load();
 var ui={tab:'home',anchor:new Date(),menu:false,filter:'all'};
 function L(){return TR[S.lang]||TR.en}
@@ -262,7 +262,7 @@ function settings(){
  return '<div class="card"><b>'+t('lang')+'</b><div class="lang"><button data-a="lang" data-id="en" class="'+(S.lang==='en'?'on':'')+'">English</button><button data-a="lang" data-id="ar" class="'+(S.lang==='ar'?'on':'')+'">العربية</button></div></div>'+
  '<div class="card"><b>'+t('notif')+'</b><p class="note">'+t('perm')+': '+esc(p)+'<br>'+t('notifTxt')+'</p><button class="btn" data-a="perm">'+t('enable')+'</button></div>'+
  '<div class="card"><b>'+t('backup')+'</b><p class="note">'+t('backupTxt')+'</p><button class="btn" data-a="exp">'+t('dl')+'</button><label class="btn" style="display:grid;place-items:center;margin:8px 0 0;color:var(--pri);font-size:14.5px">'+t('restore')+'<input type="file" id="imp" accept=".json" hidden></label></div>'+
- '<div class="card note">'+t('counts')(n(S.goals.length),n(S.tasks.length))+'</div>'}
+ '<div class="card note">'+t('counts')(n(S.goals.length),n(S.tasks.length))+'</div><div class="ver">v'+APP_V+' · '+dfmt(APP_D,{day:'numeric',month:'short'})+'</div>'}
 
 function sheet(inner){document.getElementById('over').innerHTML='<div class="scrim" data-a="scrim"><div class="sheet">'+inner+'</div></div>'}
 function close(){document.getElementById('over').innerHTML=''}
