@@ -187,7 +187,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='7.24',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='7.25',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -205,6 +205,8 @@ function applyTheme(){
 var S=load();
 function cleanGoals(){var ch=false;try{var ids={};S.goals=(S.goals||[]).filter(function(g){if(g.level==='day'){ids[g.id]=1;ch=true;return false}return true});(S.tasks||[]).forEach(function(t){if(t.goalId&&ids[t.goalId]){delete t.goalId;ch=true}})}catch(e){}return ch}
 if(cleanGoals())save();
+function fixDates(){var ch=false,tk=ymd(new Date());(S.tasks||[]).forEach(function(t){if(!t.date){t.date=tk;ch=true}});return ch}
+if(fixDates())save();
 var ui={tab:'home',anchor:new Date(),menu:false,filter:'all'};
 function L(){return TR[S.lang]||TR.en}
 function t(k){var v=L()[k];return v==null?TR.en[k]:v}
@@ -302,7 +304,7 @@ function render(){
  if(ui.tab==='home'){
   var tk0=ymd(now),td=S.tasks.filter(function(x){return x.date===tk0}),dn=td.filter(function(x){return x.done}).length,lt=td.filter(function(x){return bucket(x)==='overdue'}).length,leftN=td.filter(function(x){return bucket(x)==='remaining'}).length;
   var hr=now.getHours(),gi=hr<5?0:hr<12?1:hr<17?2:3;
-  var pend=td.filter(function(x){return !x.done&&x.time&&tmin(x.time)>=nowMin()}).sort(function(a,b){return (a.time||'99').localeCompare(b.time||'99')});
+  var pend=td.filter(function(x){return !x.done&&(!x.time||tmin(x.time)>=nowMin())}).sort(function(a,b){return (a.time||'99').localeCompare(b.time||'99')});
   h1.textContent=t('greet')(t('hello')[gi],S.name);hs.textContent=plabel('day',now);
   var pc0=td.length?Math.round(100*dn/td.length):0;
   html+='<div class="hero"><div class="lbl">'+t('todayProg')+'</div><div class="big">'+t('of')(n(dn),n(td.length))+'</div><div class="bar"><i style="width:'+pc0+'%"></i></div><div class="next">'+(pend.length?t('next')+': '+esc(pend[0].title)+(pend[0].time?' · '+esc(fmtTime(pend[0].time)):''):(td.length?(dn===td.length?t('allDone'):t('noneAhead')):t('noneToday')))+'</div></div>';
