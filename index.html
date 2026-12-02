@@ -187,7 +187,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='7.28',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='7.30',APP_D=new Date(2026,11,2);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -262,12 +262,10 @@ function goalsFor(level,d){var k=pkey(level,d);return S.goals.filter(function(g)
 
 function nowMin(){var d=new Date();return d.getHours()*60+d.getMinutes()}
 function tmin(v){var p=v.split(':');return +p[0]*60+ +p[1]}
-function isGrace(x){var d=new Date(),y=new Date(d);y.setDate(y.getDate()-1);return !!x.date&&x.date===ymd(y)&&d.getHours()<7}
-function onToday(x){if(!x.date)return false;if(x.date===ymd(new Date()))return true;return !x.done&&isGrace(x)}
-function bucket(x){if(x.done)return 'done';var tk=ymd(new Date());
- if(x.date===tk){if(x.time&&tmin(x.time)<nowMin())return 'overdue';return 'remaining'}
- if(isGrace(x))return x.time?'overdue':'remaining';
- return 'incomplete'}
+function leftOf(x){return !x.done&&!!x.date&&x.date<ymd(new Date())}
+function onToday(x){return !!x.date&&x.date===ymd(new Date())}
+function bucket(x){if(x.done)return 'done';if(leftOf(x))return 'incomplete';var tk=ymd(new Date());
+ if(x.date===tk&&x.time&&tmin(x.time)<nowMin())return 'overdue';return 'remaining'}
 function taskState(x){return bucket(x)}
 function badge(st){return (st==='todo'||st==='done'||st==='remaining'||!st)?'':'<span class="bd '+st+'">'+t(st)+'</span>'}
 function taskRow(x,showGoal){
@@ -313,13 +311,12 @@ function render(){
   h1.textContent=t('greet')(t('hello')[gi],S.name);hs.textContent=plabel('day',now);
   var pc0=td.length?Math.round(100*dn/td.length):0;
   html+='<div class="hero"><div class="lbl">'+t('todayProg')+'</div><div class="big">'+t('of')(n(dn),n(td.length))+'</div><div class="bar"><i style="width:'+pc0+'%"></i></div><div class="next">'+(pend.length?t('next')+': '+esc(pend[0].title)+(pend[0].time?' · '+esc(fmtTime(pend[0].time)):''):(td.length?(dn===td.length?t('allDone'):t('noneAhead')):t('noneToday')))+'</div></div>';
-  var carryN=S.tasks.filter(function(x){return !x.done&&bucket(x)==='incomplete'}).length;
+  var carryN=S.tasks.filter(leftOf).length;
   html+='<div class="stats"><button class="stat" data-a="stat" data-id="remaining" aria-label="'+t('remaining')+'"><b>'+n(leftN)+'</b><span>'+t('remaining')+'</span></button><button class="stat" data-a="stat" data-id="overdue" aria-label="'+t('late')+'"><b style="color:'+(lt?'var(--red)':'var(--pri)')+'">'+n(lt)+'</b><span>'+t('late')+'</span></button>'+(carryN?'<button class="stat carry" data-a="tab" data-id="left">'+t('leftCard')(n(carryN),carryN)+'</button>':'')+'</div>';
   html+=homeGoalSec('week',now)+homeGoalSec('month',now)+homeGoalSec('year',now);
  }else if(ui.tab==='today'){
   var tk=ymd(now);h1.textContent=t('q');hs.textContent=plabel('day',now);
   var tt=S.tasks.filter(onToday),done=tt.filter(function(x){return x.done}).length;
-  var carry=S.tasks.filter(function(x){return bucket(x)==='incomplete'}).sort(function(a,b){return (a.date||'').localeCompare(b.date||'')||byTime(a,b)});
   var od=tt.filter(function(x){return bucket(x)==='overdue'}).sort(byTime);
   var td2=tt.filter(function(x){return bucket(x)==='remaining'}).sort(byTime),dd=tt.filter(function(x){return bucket(x)==='done'}).sort(byTime);
   html+='<div class="card"><b>'+(tt.length?t('todayProg')+': '+t('of')(n(done),n(tt.length)):t('noneToday'))+'</b>'+(tt.length?'<div class="bar" style="margin-bottom:0"><i style="width:'+Math.round(100*done/tt.length)+'%"></i></div>':'')+'</div>';
@@ -335,7 +332,7 @@ function render(){
  }else if(ui.tab==='left'){
   h1.textContent=t('leftTitle');hs.textContent='';
   hn.innerHTML='<button class="back" data-a="tab" data-id="home">'+IC.home+'<span>'+t('home')+'</span></button>';
-  var lf=S.tasks.filter(function(x){return !x.done&&bucket(x)==='incomplete'}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||byTime(b,a)});
+  var lf=S.tasks.filter(leftOf).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||byTime(b,a)});
   html+='<div class="card"><b>'+t('leftN')(n(lf.length))+'</b></div>';
   html+=lf.length?('<div class="card">'+lf.map(function(x){return taskRow(x,true)}).join('')+'</div>'):('<div class="empty">'+br(t('leftEmpty'))+'</div>');
  }else if(ui.tab==='week'){
