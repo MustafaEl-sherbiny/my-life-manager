@@ -147,7 +147,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  notif:'الإشعارات',perm:'حالة الإذن',notifTxt:'التنبيه داخل التطبيق يعمل والتطبيق مفتوح أو استُخدم حديثاً. للتنبيه والتطبيق مغلق: افتح مهمة لها وقت واضغط «أضف إلى تقويم جوجل».',enable:'تفعيل إشعارات التطبيق',unsupported:'غير مدعوم',
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},lang:'اللغة',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='5.2',APP_D=new Date(2026,11,2);
+var KEY='mlm.v1';var APP_V='5.3',APP_D=new Date(2026,11,2);
 var S=load();
 var ui={tab:'home',anchor:new Date(),menu:false,filter:'all'};
 function L(){return TR[S.lang]||TR.en}
@@ -229,7 +229,6 @@ function render(){
  }else if(ui.tab==='week'){
   h1.textContent=t('weekTitle');hs.textContent='';
   hn.innerHTML=navP('week');
-  html+=chips();
   html+=weekDays(ui.anchor).map(function(d){return dayBlock(d,true)}).join('');
   var wg=goalsFor('week',ui.anchor);
   if(wg.length&&ui.filter==='all')html+='<h2>'+LVG('week')+'</h2>'+wg.map(goalCard).join('');
