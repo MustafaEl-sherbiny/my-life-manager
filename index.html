@@ -197,7 +197,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'متوقف',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',nNTLabel:'ذكّرني بالمهام الغير محدد لها وقت',nNTTitle:'مهام بدون وقت',nOTitle:'مهمة متأخرة',nOBody:function(k,d,tm){return 'كان موعد «'+k+'» '+(d?'يوم '+d+' ':'')+'الساعة '+tm+'.'},nMore:function(k){return ' +'+k+' أخرى'},remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس.';if(v===2)return 'لديك مهمتان لم تكتمل من أمس.';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس.';return 'لديك '+k+' مهمة لم تكتمل من أمس.'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return arC(g,'هدف','هدفان','أهداف','واحد','لا توجد')+' · '+arC(t,'مهمة','مهمتان','مهام','واحدة')},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'تم',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='8.02',APP_D=new Date(2026,11,3);
+var KEY='mlm.v1';var APP_V='8.03',APP_D=new Date(2026,11,3);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -228,7 +228,7 @@ function LVG(l){return t('g_'+l)}
 function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.goals){d.lang=d.lang||'en';d.color=d.color||'blue';d.mode=d.mode||'light';d.name=d.name||'';return d}}catch(e){}return{goals:[],tasks:[],fired:{},lang:'en',color:'blue',mode:'light',name:''}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert(t('saveFail'))}}
 function applyLang(){var h=document.documentElement;h.lang=S.lang;h.dir=S.lang==='ar'?'rtl':'ltr';applyTheme()}
-function placeNew(bt){var day=S.tasks.filter(function(x){return x.date===bt.date&&(x===bt||!effDone(x))}).sort(byOrd);if(!day.some(function(x){return x!==bt&&typeof x.ord==='number'}))return;var rest=day.filter(function(x){return x!==bt}),at=0;if(!bt.time)at=rest.length;else rest.forEach(function(x,i){if(x.time&&x.time<=bt.time)at=i+1});rest.splice(at,0,bt);rest.forEach(function(x,i){x.ord=i});S.tasks.filter(function(x){return x.date===bt.date&&effDone(x)&&x!==bt}).sort(byOrd).forEach(function(x,i){x.ord=rest.length+i})}
+function placeNew(bt){var day=S.tasks.filter(function(x){return x.date===bt.date&&(x===bt||!effDone(x))}).sort(byOrd);if(!day.some(function(x){return x!==bt&&typeof x.ord==='number'}))return;var rest=day.filter(function(x){return x!==bt}),at=0;if(!(bt.time||bt.end))at=rest.length;else rest.forEach(function(x,i){if((x.time||x.end)&&(x.time||x.end)<=(bt.time||bt.end))at=i+1});rest.splice(at,0,bt);rest.forEach(function(x,i){x.ord=i});S.tasks.filter(function(x){return x.date===bt.date&&effDone(x)&&x!==bt}).sort(byOrd).forEach(function(x,i){x.ord=rest.length+i})}
 function dedupeIds(){var seen={};(S.tasks||[]).forEach(function(x){var k=String(x.id);if(seen[k]){x.id=uid()}seen[String(x.id)]=1})}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
 function pad(x){return x<10?'0'+x:''+x}
@@ -291,13 +291,13 @@ function onToday(x){return !!x.date&&x.date===ymd(new Date())}
 function effDone(x){return !!(x&&(x.done||gDoneOf(x)))}
 function byOrd(a,b){var ha=typeof a.ord==='number',hb=typeof b.ord==='number';if(ha&&hb)return a.ord-b.ord;if(ha!==hb)return ha?-1:1;return byTime(a,b)}
 function bucket(x){if(effDone(x))return 'done';if(leftOf(x))return 'incomplete';var tk=ymd(new Date());
- if(x.date===tk&&x.time&&tmin(x.time)<nowMin())return 'overdue';return 'remaining'}
+ if(x.date===tk&&(x.end||x.time)&&tmin(x.end||x.time)<nowMin())return 'overdue';return 'remaining'}
 function taskState(x){return bucket(x)}
 function badge(st){return (st==='todo'||st==='done'||st==='remaining'||!st)?'':'<span class="bd '+st+'">'+t(st)+'</span>'}
 function taskRow(x,showGoal){
  var tk=ymd(new Date());var pd=(ui.tab==='today'&&ui.day)?ui.day:null;var st=taskState(x),xd=effDone(x);
  var g=showGoal&&x.goalId?S.goals.find(function(y){return y.id===x.goalId}):null;
- var meta=[];if(x.date&&x.date!==tk&&x.date!==pd&&showGoal)meta.push(esc(dfmt(parse(x.date),{day:'numeric',month:'short'})));if(x.time)meta.push('<span class="tm'+(xd?'':((pd&&pd>tk)||tmin(x.time)>=nowMin()?' up':''))+'">'+IC.clock+esc(fmtTime(x.time))+'</span>');if(g)meta.push(IC.goal+esc(g.title));
+ var meta=[];if(x.date&&x.date!==tk&&x.date!==pd&&showGoal)meta.push(esc(dfmt(parse(x.date),{day:'numeric',month:'short'})));if(x.time||x.end)meta.push('<span class="tm'+(xd?'':((pd&&pd>tk)||tmin(x.end||x.time)>=nowMin()?' up':''))+'">'+IC.clock+esc(x.time&&x.end?fmtTime(x.time)+' – '+fmtTime(x.end):fmtTime(x.time||x.end))+'</span>');if(g)meta.push(IC.goal+esc(g.title));
  return '<div class="row trow'+(xd?' isdone':'')+'" data-tid="'+esc(x.id)+'"><button class="chk'+(xd?' on':'')+'" data-a="tt" data-id="'+x.id+'" aria-label="'+t('doneAria')+'">'+(xd?'✓':'')+'</button><div class="title'+(xd?' done':'')+'">'+esc(x.title)+(meta.length?'<div class="meta'+(st==='overdue'||st==='incomplete'?' '+st:'')+(xd?' done':'')+(/[\u0600-\u06FF]/.test(meta.join(''))?' arm':'')+'">'+meta.join(' &nbsp;·&nbsp; ')+'</div>':'')+(x.notes&&String(x.notes).trim()?'<div class="tnote">'+esc(String(x.notes).replace(/\s*\n\s*/g,' ').trim())+'</div>':'')+'</div>'+badge(st)+'<div class="acts"><button class="act" data-a="et" data-id="'+x.id+'" aria-label="'+t('aEdit')+'">'+IC.pen+'</button><button class="act" data-a="xt" data-id="'+x.id+'" aria-label="'+t('aDel')+'">'+IC.trash+'</button></div></div>'}
 function goalCard(g){
  return '<div class="card goal"><div class="row"><button class="chk'+(g.done?' on':'')+'" data-a="tg" data-id="'+g.id+'" aria-label="'+t('doneAria')+'">'+(g.done?'✓':'')+'</button><div class="title gt'+(g.done?' done':'')+'">'+esc(g.title)+'</div><button class="edit" data-a="eg" data-id="'+g.id+'" aria-label="'+t('aEdit')+'">'+IC.pen+'</button></div></div>'}
@@ -306,7 +306,7 @@ function chips(){var fs=['all','remaining','overdue','done'];return '<div class=
 function overdue(x){return bucket(x)==='overdue'}
 function undone(x){return !x.done}
 function passF(x){var f=ui.filter;if(!f||f==='all')return true;return bucket(x)===f}
-function byTime(a,b){return (a.time||'99').localeCompare(b.time||'99')}
+function byTime(a,b){return (a.time||a.end||'99').localeCompare(b.time||b.end||'99')}
 function dayBlock(d,showAdd){
  var k=ymd(d),tk=ymd(new Date()),ts=S.tasks.filter(function(x){return x.date===k}).sort(byOrd),shown=ts.filter(passF);
  if(!showAdd&&!shown.length)return '';
@@ -335,10 +335,10 @@ function render(){
  if(ui.tab==='home'){
   var tk0=ymd(now),td=S.tasks.filter(onToday),dn=td.filter(effDone).length,lt=td.filter(function(x){return bucket(x)==='overdue'}).length,leftN=td.filter(function(x){return bucket(x)==='remaining'}).length;
   var hr=now.getHours(),gi=hr<5?0:hr<12?1:hr<17?2:3;
-  var pend=td.filter(function(x){return !effDone(x)&&(!x.time||tmin(x.time)>=nowMin())}).sort(byOrd);
+  var pend=td.filter(function(x){return !effDone(x)&&(!(x.end||x.time)||tmin(x.end||x.time)>=nowMin())}).sort(byOrd);
   h1.textContent=t('greet')(t('hello')[gi],S.name);hs.textContent=plabel('day',now);
   var pc0=td.length?Math.round(100*dn/td.length):0;
-  html+='<div class="hero" data-a="day" data-id="'+ymd(now)+'" style="cursor:pointer"><div class="lbl">'+t('todayProg')+'</div>'+(td.length?'<div class="big">'+t('of')(n(dn),n(td.length))+'</div><div class="bar"><i style="width:'+pc0+'%"></i></div>':'')+'<div class="next">'+(pend.length?t('next')+': '+esc(pend[0].title)+(pend[0].time?' · '+esc(fmtTime(pend[0].time)):''):(td.length?(dn===td.length?t('allDone'):(lt>0?t('noneAheadLate')(n(lt),lt):t('noneAhead'))):t('noneToday')))+'</div></div>';
+  html+='<div class="hero" data-a="day" data-id="'+ymd(now)+'" style="cursor:pointer"><div class="lbl">'+t('todayProg')+'</div>'+(td.length?'<div class="big">'+t('of')(n(dn),n(td.length))+'</div><div class="bar"><i style="width:'+pc0+'%"></i></div>':'')+'<div class="next">'+(pend.length?t('next')+': '+esc(pend[0].title)+((pend[0].time||pend[0].end)?' · '+esc(fmtTime(pend[0].time||pend[0].end)):''):(td.length?(dn===td.length?t('allDone'):(lt>0?t('noneAheadLate')(n(lt),lt):t('noneAhead'))):t('noneToday')))+'</div></div>';
   var carryN=S.tasks.filter(leftOf).length;
   html+='<div class="stats"><button class="stat" data-a="stat" data-id="remaining" aria-label="'+t('remaining')+'"><b>'+n(leftN)+'</b><span style="color:var(--pri)">'+t('remaining')+'</span></button><button class="stat" data-a="stat" data-id="overdue" aria-label="'+t('lateT')+'"><b style="color:var(--red)">'+n(lt)+'</b><span style="color:var(--red)">'+t('lateT')+'</span></button><button class="stat" data-a="stat" data-id="done" aria-label="'+t('done')+'"><b style="color:var(--grn)">'+n(dn)+'</b><span style="color:var(--grn)">'+t('done')+'</span></button>'+(carryN?'<button class="stat carry" data-a="tab" data-id="left">'+t('leftCard')(n(carryN),carryN)+'</button>':'')+'</div>';
   html+=homeGoalSec('week',now)+homeGoalSec('month',now)+homeGoalSec('year',now);
@@ -535,6 +535,7 @@ function normRestore(d){
  tasks.forEach(function(x){x.id=st(x.id);x.title=st(x.title);x.notes=st(x.notes);x.done=!!x.done;
   x.date=/^\d{4}-\d{2}-\d{2}$/.test(st(x.date))?x.date:'';
   x.time=/^\d{1,2}:\d{2}$/.test(st(x.time))?pad2(+x.time.split(':')[0])+':'+x.time.split(':')[1]:'';
+  x.end=/^\d{1,2}:\d{2}$/.test(st(x.end))?pad2(+x.end.split(':')[0])+':'+x.end.split(':')[1]:'';
   x.goalId=ids[st(x.goalId)]?st(x.goalId):'';if(typeof x.ord!=='number'||isNaN(x.ord))delete x.ord;
   if(x.remind===undefined||x.remind===null||isNaN(+x.remind))x.remind=0});
  d.goals=goals;d.tasks=tasks;
@@ -545,14 +546,14 @@ function normRestore(d){
  if(!d.fired||typeof d.fired!=='object'||Array.isArray(d.fired))d.fired={};
  if(!d.notif||typeof d.notif!=='object'||Array.isArray(d.notif))d.notif={};
  return d}
-function dueAt(x){if(!x||!x.date||!x.time)return 0;var p=String(x.time).split(':'),d=parse(x.date);d.setHours(+p[0],+p[1],0,0);return d.getTime()}
-function ovKey(x){return 'o:'+x.id+':'+x.date+'T'+x.time}
-function ovBody(x){var d=x.date===ymd(new Date())?'':dfmt(parse(x.date),{day:'numeric',month:'short'});return t('nOBody')(String(x.title||''),d,tl12(x.time))}
+function dueAt(x){if(!x||!x.date||!(x.end||x.time))return 0;var p=String(x.end||x.time).split(':'),d=parse(x.date);d.setHours(+p[0],+p[1],0,0);return d.getTime()}
+function ovKey(x){return 'o:'+x.id+':'+x.date+'T'+(x.end||x.time)}
+function ovBody(x){var d=x.date===ymd(new Date())?'':dfmt(parse(x.date),{day:'numeric',month:'short'});return t('nOBody')(String(x.title||''),d,tl12(x.end||x.time))}
 function ovRun(){var c=nDef();nSync();var now=Date.now(),since=Math.max(S.notif.ovSince||now,now-86400000);
- var cand=S.tasks.filter(function(x){if(x.done||!x.date||!x.time||gDoneOf(x))return false;var d=dueAt(x);return d>since&&d<=now&&!S.notif.sent[ovKey(x)]}).sort(function(a,b){return dueAt(b)-dueAt(a)});
+ var cand=S.tasks.filter(function(x){if(x.done||!x.date||!(x.end||x.time)||gDoneOf(x))return false;var d=dueAt(x);return d>since&&d<=now&&!S.notif.sent[ovKey(x)]}).sort(function(a,b){return dueAt(b)-dueAt(a)});
  var ok=true;cand.forEach(function(x,i){if(i>=10){S.notif.sent[ovKey(x)]=now;return}if(!nFire(ovKey(x),t('nOTitle'),ovBody(x),x.id))ok=false});
  if(ok){S.notif.ovSince=now;save()}}
-function ntList(day){return S.tasks.filter(function(x){return x.date===day&&!x.time&&!x.done&&!gDoneOf(x)})}
+function ntList(day){return S.tasks.filter(function(x){return x.date===day&&!(x.time||x.end)&&!x.done&&!gDoneOf(x)})}
 function ntBody(l){var a=l.slice(0,3).map(function(x){var q=String(x.title||'');return q.length>28?q.slice(0,27)+'…':q});return a.join(S.lang==='ar'?'، ':', ')+(l.length>3?t('nMore')(n(l.length-3)):'')}
 function ntTimes(){return ['15:00','21:00']}
 function nPlan(){try{
@@ -573,7 +574,7 @@ function nPlan(){try{
   if(ad){if(c.reached&&!S.notif.sent[rk])add(rk,ea,t('nRTitle'),t('nReached')(g.title),false)}
   else if(c.missed){var lf2=gs.filter(function(x){return !x.done}).length;if(lf2>0)add(mk,ea,t('nMTitle'),t('nMissed')(g.title,n(lf2),lf2),false)}});
  if(c.notime)ntTimes().slice(0,2).forEach(function(tm,j){var q=tm.split(':');for(var i=0;i<8;i++){var cd=new Date(td.getFullYear(),td.getMonth(),td.getDate()+i,+q[0],+q[1],0,0);if(cd.getTime()<=now)continue;var cs=ymd(cd),l=ntList(cs);if(l.length){add('nt'+j+':'+cs,cd.getTime(),t('nNTTitle'),ntBody(l),false);break}}});
- S.tasks.filter(function(x){return x.date&&x.time&&!x.done&&!gDoneOf(x)}).map(function(x){return{x:x,at:dueAt(x)}}).filter(function(o){return o.at>now&&o.at<now+60*86400000}).sort(function(a,b){return a.at-b.at}).slice(0,60).forEach(function(o){add(ovKey(o.x),o.at,t('nOTitle'),ovBody(o.x),false)});
+ S.tasks.filter(function(x){return x.date&&(x.end||x.time)&&!x.done&&!gDoneOf(x)}).map(function(x){return{x:x,at:dueAt(x)}}).filter(function(o){return o.at>now&&o.at<now+60*86400000}).sort(function(a,b){return a.at-b.at}).slice(0,60).forEach(function(o){add(ovKey(o.x),o.at,t('nOTitle'),ovBody(o.x),false)});
  var old=(S.notif.sched&&typeof S.notif.sched==='object')?S.notif.sched:{};
  if(JSON.stringify(plan)===JSON.stringify(old))return;
  Object.keys(old).forEach(function(k){if(!plan[k]){try{b.cancelUpdate(k)}catch(e){}delete old[k]}});
