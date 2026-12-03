@@ -189,7 +189,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'مقفل',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس';if(v===2)return 'لديك مهمتان لم تكتمل من أمس';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس';return 'لديك '+k+' مهمة لم تكتمل من أمس'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return 'اليوم: '+a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return g+' هدف · '+t+' مهمة'},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'إنجاز',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='7.63',APP_D=new Date(2026,11,3);
+var KEY='mlm.v1';var APP_V='7.64',APP_D=new Date(2026,11,3);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -275,7 +275,7 @@ function leftRaw(x){return !x.done&&!!x.date&&x.date<ymd(new Date())}
 function gDoneOf(x){if(!x||!x.goalId)return false;var g=S.goals.find(function(y){return y.id===x.goalId});return !!(g&&g.done)}
 function leftOf(x){return leftRaw(x)&&!gDoneOf(x)}
 function onToday(x){return !!x.date&&x.date===ymd(new Date())}
-function bucket(x){if(x.done)return 'done';if(leftRaw(x))return 'incomplete';var tk=ymd(new Date());
+function bucket(x){if(x.done)return 'done';if(leftOf(x))return 'incomplete';var tk=ymd(new Date());
  if(x.date===tk&&x.time&&tmin(x.time)<nowMin())return 'overdue';return 'remaining'}
 function taskState(x){return bucket(x)}
 function badge(st){return (st==='todo'||st==='done'||st==='remaining'||!st)?'':'<span class="bd '+st+'">'+t(st)+'</span>'}
