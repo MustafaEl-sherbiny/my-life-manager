@@ -1,4 +1,4 @@
-var C='mlm-v88';
+var C='mlm-v89';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}));
@@ -16,5 +16,15 @@ self.addEventListener('fetch',function(e){
     return r;
   }).catch(function(){
     return caches.match(e.request).then(function(r){return r||caches.match('./index.html')});
+  }));
+});
+self.addEventListener('notificationclick',function(e){
+  e.notification.close();
+  var id=e.notification.data&&e.notification.data.task;
+  var u='./'+(id?'?task='+encodeURIComponent(id):'');
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){
+    if(l.length&&l[0].navigate&&id)return l[0].navigate(u).then(function(c){return c&&c.focus&&c.focus()});
+    if(l.length&&l[0].focus)return l[0].focus();
+    return self.clients.openWindow(u);
   }));
 });
