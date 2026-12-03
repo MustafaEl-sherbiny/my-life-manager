@@ -1,7 +1,7 @@
-var C='mlm-v89';
+var C='mlm-v90';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(C).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}));
+  e.waitUntil(caches.open(C).then(function(c){return Promise.all(SHELL.map(function(u){return fetch(new Request(u,{cache:'reload'})).then(function(r){if(r&&r.ok)return c.put(u,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
@@ -10,7 +10,7 @@ self.addEventListener('activate',function(e){
 });
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET')return;
-  e.respondWith(fetch(e.request).then(function(r){
+  e.respondWith(fetch(e.request.mode==='navigate'||e.request.destination==='document'?new Request(e.request.url,{cache:'no-store'}):e.request).then(function(r){
     var cp=r.clone();
     caches.open(C).then(function(c){c.put(e.request,cp)});
     return r;
