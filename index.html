@@ -189,7 +189,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'مقفل',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',nNTLabel:'ذكّرني بالمهام اللي من غير وقت',nNTTitle:'مهام بدون وقت',nMore:function(k){return ' +'+k+' أخرى'},remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس.';if(v===2)return 'لديك مهمتان لم تكتمل من أمس.';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس.';return 'لديك '+k+' مهمة لم تكتمل من أمس.'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return arC(g,'هدف','هدفان','أهداف','واحد')+' · '+arC(t,'مهمة','مهمتان','مهام','واحدة')},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'تم',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='7.68',APP_D=new Date(2026,11,3);
+var KEY='mlm.v1';var APP_V='7.69',APP_D=new Date(2026,11,3);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -250,7 +250,7 @@ function tpDraw(){var e=document.getElementById('tpick');if(!e)return;tpLabels()
  Array.prototype.forEach.call(hg.querySelectorAll('.tpb'),function(b){var hv=+b.getAttribute('data-id');b.classList.toggle('on',hv===hr);b.textContent=n(hv)});
  Array.prototype.forEach.call(mg.querySelectorAll('.tpb'),function(b){var mv=+b.getAttribute('data-id');b.classList.toggle('on',mv===m);b.textContent=n(pad2(mv))});
  var ss=e.querySelectorAll('#tpampm .seg');ss[0].classList.toggle('on',!isPM);ss[1].classList.toggle('on',isPM)}
-var NTF={notif:['nTime','n_tval','09:00']};
+var NTF={notif:['nTime','n_tval','']};
 function tl12(v){var h=+String(v).split(':')[0];return fmt12(v)+' '+t(h>=12?'pm':'am')}
 function tpOpen(tg){var e=document.getElementById('tpick');if(!e)return;
  ui.tpTarget=NTF[tg]?tg:'task';
@@ -386,7 +386,7 @@ function settings(){
  '<div class="card"><b>'+t('mode')+'</b><div class="lang"><button data-a="mode" data-id="light" class="'+(S.mode!=='dark'?'on':'')+'">'+t('light')+'</button><button data-a="mode" data-id="dark" class="'+(S.mode==='dark'?'on':'')+'">'+t('dark')+'</button></div></div>'+
  '<div class="card"><b>'+t('nmCard')+'</b><input id="setName" class="nm" type="text" autocomplete="off" value="'+esc(S.name)+'" placeholder="'+t('nmPh')+'"><button class="btn save nmbtn" data-a="nm">'+t('nmSave')+'</button></div>'+
  
- '<div class="card"><b>'+t('notif')+'</b><p class="note">'+t('perm')+': '+esc(permWord(p))+'<br>'+esc(pTxt(p))+'</p>'+[[ 'unfinished',t('nUTitle')],['reached',t('nRTitle')],['missed',t('nMTitle')],['morning',t('nSLabel')],['notime',t('nNTLabel')]].map(function(o){return '<div class="row"><span class="title">'+esc(o[1])+'</span><button type="button" role="switch" aria-checked="'+(c[o[0]]?'true':'false')+'" aria-label="'+esc(o[1])+'" class="tgl'+(c[o[0]]?' on':'')+'" data-a="ncfg" data-id="'+o[0]+'"><i></i></button></div>'}).join('')+'<div class="row" style="padding:10px 0"><span class="title">'+t('nSTime')+'</span><div class="tf" style="flex:none"><button type="button" class="tval" id="n_tval" data-a="nto" style="flex:none;min-width:104px">'+fmt12(c.time)+' '+t((+String(c.time).split(':')[0]>=12)?'pm':'am')+'</button><button type="button" class="tx" data-a="ntr" aria-label="'+t('tpClear')+'">✕</button></div><input type="hidden" id="nTime" value="'+esc(c.time)+'"></div>'+'<button class="btn save acc" data-a="ntime">'+t('nmSave')+'</button>'+((sup&&p!=='granted'&&p!=='denied')?'<button class="btn acc" data-a="perm" style="margin-top:8px">'+t('enable')+'</button>':'')+'</div>'+'<div class="card"><b>'+t('backup')+'</b><p class="note">'+t('backupTxt')+'</p><button class="btn acc" data-a="exp">'+t('dl')+'</button><label class="btn acc" style="display:grid;place-items:center;margin:8px 0 0;font-size:14.5px">'+t('restore')+'<input type="file" id="imp" accept=".json" hidden></label></div>'+
+ '<div class="card"><b>'+t('notif')+'</b><p class="note">'+t('perm')+': '+esc(permWord(p))+'<br>'+esc(pTxt(p))+'</p>'+[[ 'unfinished',t('nUTitle')],['reached',t('nRTitle')],['missed',t('nMTitle')],['morning',t('nSLabel')],['notime',t('nNTLabel')]].map(function(o){return '<div class="row"><span class="title">'+esc(o[1])+'</span><button type="button" role="switch" aria-checked="'+(c[o[0]]?'true':'false')+'" aria-label="'+esc(o[1])+'" class="tgl'+(c[o[0]]?' on':'')+'" data-a="ncfg" data-id="'+o[0]+'"><i></i></button></div>'}).join('')+'<div class="row" style="padding:10px 0"><span class="title">'+t('nSTime')+'</span><div class="tf" style="flex:none"><button type="button" class="tval'+(c.time?'':' none')+'" id="n_tval" data-a="nto" style="flex:none;min-width:104px">'+(c.time?fmt12(c.time)+' '+t((+String(c.time).split(':')[0]>=12)?'pm':'am'):t('tmNone'))+'</button><button type="button" class="tx" data-a="ntr" aria-label="'+t('tpClear')+'">✕</button></div><input type="hidden" id="nTime" value="'+esc(c.time)+'"></div>'+'<button class="btn save acc" data-a="ntime">'+t('nmSave')+'</button>'+((sup&&p!=='granted'&&p!=='denied')?'<button class="btn acc" data-a="perm" style="margin-top:8px">'+t('enable')+'</button>':'')+'</div>'+'<div class="card"><b>'+t('backup')+'</b><p class="note">'+t('backupTxt')+'</p><button class="btn acc" data-a="exp">'+t('dl')+'</button><label class="btn acc" style="display:grid;place-items:center;margin:8px 0 0;font-size:14.5px">'+t('restore')+'<input type="file" id="imp" accept=".json" hidden></label></div>'+
  '<div class="card note">'+t('counts')(S.goals.length,S.tasks.length)+'</div><div class="ver">v'+APP_V+' · '+dfmt(APP_D,{day:'numeric',month:'short'})+'</div>'}
 
 function sheet(inner){document.getElementById('over').innerHTML='<div class="scrim" data-a="scrim"><div class="sheet">'+inner+'</div></div>'}
@@ -456,7 +456,7 @@ document.addEventListener('click',function(e){
   save();close();var ra=remAt(bt);if(ra>0&&ra<=Date.now()){WARN=t('remPast');setTimeout(function(){WARN='';render()},9000)}render();bridgeRem(bt);notifRun()}
  else if(a==='dt'||a==='dg'){confirmDo(a==='dt'?t('delTaskQ'):t('delGoalQ'),function(){if(a==='dt'){S.tasks=S.tasks.filter(function(y){return y.id!==id});var b=window.MLMBridge;if(b&&b.cancelReminder)try{b.cancelReminder(id)}catch(e){}}else{S.goals=S.goals.filter(function(y){return y.id!==id});S.tasks.forEach(function(y){if(y.goalId===id)y.goalId=''})}save();close();render();notifRun()})}
  else if(a==='ncfg'){var c2=nDef();c2[id]=c2[id]?0:1;save();render();nPlan()}
- else if(a==='ntime'){var el=document.getElementById('nTime'),nv=el?String(el.value||'').trim():'';if(/^\d{1,2}:\d{2}$/.test(nv)){var c3=nDef();c3.time=pad2(+nv.split(':')[0])+':'+pad2(+nv.split(':')[1]);save();toast(t('nmSave'));nPlan()}render()}
+ else if(a==='ntime'){var el=document.getElementById('nTime'),nv=el?String(el.value||'').trim():'';if(/^\d{1,2}:\d{2}$/.test(nv)||nv===''){var c3=nDef();c3.time=nv?pad2(+nv.split(':')[0])+':'+pad2(+nv.split(':')[1]):'';save();toast(t('nmSave'));nPlan()}render()}
  else if(a==='col'){S.color=id;save();render()}
  else if(a==='mode'){S.mode=id;save();render()}
  else if(a==='nm'){var nmEl=document.getElementById('setName');var nmV=nmEl?(nmEl.value||'').trim():'';if(nmV){S.name=nmV;save();render();toast(t('nmSave'))}}
@@ -482,7 +482,8 @@ function nDef(){if(!S.notif||typeof S.notif!=='object')S.notif={};var c=S.notif.
  if(!c||typeof c!=='object')c=S.notif.cfg={};
  if(c.unfinished===undefined)c.unfinished=1;if(c.reached===undefined)c.reached=1;
  if(c.missed===undefined)c.missed=1;if(c.morning===undefined)c.morning=1;if(c.notime===undefined)c.notime=1;
- if(!/^\d{1,2}:\d{2}$/.test(String(c.time||'')))c.time='09:00';
+ if(!c.tmv){c.tmv=1;c.time=''}
+ if(!/^\d{1,2}:\d{2}$/.test(String(c.time||'')))c.time='';
  if(!S.notif.sent||typeof S.notif.sent!=='object')S.notif.sent={};
  var cut=Date.now()-40*86400000;Object.keys(S.notif.sent).forEach(function(k){if(S.notif.sent[k]<cut)delete S.notif.sent[k]});
  return c}
@@ -505,7 +506,7 @@ function nPlan(){try{
  if(!nSched())return;var b=window.MLMBridge,c=nDef(),now=Date.now(),plan={};
  function add(k,at,ti,bo,daily){if(at&&at>now)plan[k]={at:Math.round(at),title:ti,body:bo,daily:!!daily}}
  var td=new Date(),ph=String(c.time).split(':');
- if(c.morning){var mD=null,ts=[];
+ if(c.morning&&c.time){var mD=null,ts=[];
   for(var i=0;i<8&&!ts.length;i++){var cd=new Date(td.getFullYear(),td.getMonth(),td.getDate()+i,+ph[0],+ph[1],0,0);
    if(cd.getTime()<=now)continue;var cs=ymd(cd),cx=S.tasks.filter(function(x){return x.date===cs});
    if(cx.length){mD=cd;ts=cx}}
@@ -538,7 +539,7 @@ function notifRun(){try{var c=nDef(),td=ymd(new Date());
   else{if(S.notif.sent[rk]){delete S.notif.sent[rk];save()}
    var e=goalEnd(g);
    if(c.missed&&e&&e<td){var lf=gs.filter(function(x){return !x.done}).length;if(lf>0)nFire('m:'+g.id+':'+g.period,t('nMTitle'),t('nMissed')(g.title,n(lf),lf))}}});
- if(c.morning&&tmin(c.time)<=nowMin()){var ts=S.tasks.filter(onToday);
+ if(c.morning&&c.time&&tmin(c.time)<=nowMin()){var ts=S.tasks.filter(onToday);
   if(ts.length){var du=ts.filter(function(x){return !x.done}).length;nFire('d:'+td,t('nSTitle'),t('nMorning')(n(ts.length),ts.length,n(du),du))}}
  if(c.notime){var nl2=ntList(td);if(nl2.length)ntTimes().slice(0,2).forEach(function(tm,j){if(tmin(tm)<=nowMin())nFire('nt'+j+':'+td,t('nNTTitle'),ntBody(nl2))})}
  nPlan()}catch(e){}}
@@ -558,4 +559,4 @@ render();
 
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}</script>
 <div class="tp" id="tpick" aria-hidden="true"><div class="tpsheet"><div class="tph"><b id="tptitle"></b><button class="tpx" data-a="tpc" aria-label="close">✕</button></div><div class="tpv" id="tpv"></div><div class="tplbl" id="tphl"></div><div class="tpgrid" id="tph"></div><div class="tplbl" id="tpml"></div><div class="tpgrid" id="tpm"></div><div class="ampm tpa" id="tpampm" role="group"><button type="button" class="seg" data-a="tpp" data-id="am"></button><button type="button" class="seg" data-a="tpp" data-id="pm"></button></div><div class="tptype"><span id="tptypel"></span><input id="f_ttype" inputmode="numeric" autocomplete="off" placeholder="730"></div><div class="tprow"><button type="button" class="tpclear" data-a="tpclr" id="tpclr"></button><button type="button" class="tpsave" data-a="tpok" id="tpok"></button></div></div></div></body>
-  </html>
+ </html>
