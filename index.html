@@ -28,7 +28,7 @@ main{padding:10px 14px;max-width:640px;margin:0 auto}
 h2{font-size:12.5px;margin:16px 4px 8px;color:var(--mute);font-weight:600;letter-spacing:.2px}
 .row{display:flex;align-items:center;gap:10px;min-height:44px}
 .row+.row{border-top:1px solid var(--line)}
-.chk{position:relative;width:24px;height:24px;border-radius:8px;border:1.8px solid var(--chk);background:var(--card);flex:none;display:grid;place-items:center;color:#fff;font-size:14px;padding:0;font-weight:700}
+.chk{position:relative;width:24px;height:24px;border-radius:8px;border:1.8px solid var(--chk);background:var(--card);flex:none;display:grid;place-items:center;color:var(--on-pri);font-size:14px;padding:0;font-weight:700}
 .chk::after{content:'';position:absolute;inset:-10px}
 .chk.on{background:var(--pri-bg);border-color:var(--pri-bg)}
 .title{flex:1;min-width:0;font-size:14.5px;line-height:1.4;word-break:break-word}
@@ -198,7 +198,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'متوقف',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',nNTLabel:'ذكّرني بالمهام غير المحددة بوقت',nNTTitle:'مهام بدون وقت',nOTitle:'مهمة متأخرة',nOBody:function(k,d,tm){return 'كان موعد «'+k+'» '+(d?'يوم '+d+' ':'')+'الساعة '+tm+'.'},nMore:function(k){return ' +'+k+' أخرى'},remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس.';if(v===2)return 'لديك مهمتان لم تكتملا من أمس.';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس.';return 'لديك '+k+' مهمة لم تكتمل من أمس.'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return arC(g,'هدف','هدفان','أهداف','واحد','لا توجد')+sep()+arC(t,'مهمة','مهمتان','مهام','واحدة')},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'تم',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='8.29',APP_D=new Date(2026,11,4);
+var KEY='mlm.v1';var APP_V='8.30',APP_D=new Date(2026,11,4);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#be185d'],['slate','#334155'],['indigo','#4338ca'],['fuchsia','#a21caf'],['yellow','#facc15','#854d0e','#1c1917'],['mint','#34d399','#047857','#052e2b']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -655,4 +655,4 @@ window.mlmOpenTask=mlmOpenTask;
 
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}</script>
 <div class="tp" id="tpick" aria-hidden="true"><div class="tpsheet"><div class="tph"><b id="tptitle"></b><button class="tpx" data-a="tpc" aria-label="close">✕</button></div><div class="tpv" id="tpv"></div><div class="tplbl" id="tphl"></div><div class="tpgrid" id="tph"></div><div class="tplbl" id="tpml"></div><div class="tpgrid" id="tpm"></div><div class="ampm tpa" id="tpampm" role="group"><button type="button" class="seg" data-a="tpp" data-id="am"></button><button type="button" class="seg" data-a="tpp" data-id="pm"></button></div><div class="tptype"><span id="tptypel"></span><input id="f_ttype" inputmode="numeric" autocomplete="off" placeholder="730"></div><div class="tprow"><button type="button" class="tpclear" data-a="tpclr" id="tpclr"></button><button type="button" class="tpsave" data-a="tpok" id="tpok"></button></div></div></div></body>
- </html>
+</html>
