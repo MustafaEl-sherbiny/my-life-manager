@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#f4f6fb">
 <title>My Life Manager</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -202,7 +202,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'متوقف',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',nNTLabel:'ذكّرني بالمهام غير المحددة بوقت',nNTTitle:'مهام بدون وقت',nOTitle:'مهمة متأخرة',nOBody:function(k,d,tm){return 'كان موعد «'+k+'» '+(d?'يوم '+d+' ':'')+'الساعة '+tm+'.'},nMore:function(k){return ' +'+k+' أخرى'},remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',ok:'موافق',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس.';if(v===2)return 'لديك مهمتان لم تكتملا من أمس.';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس.';return 'لديك '+k+' مهمة لم تكتمل من أمس.'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return arC(g,'هدف','هدفان','أهداف','واحد','لا توجد')+sep()+arC(t,'مهمة','مهمتان','مهام','واحدة')},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'تم',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='8.59',APP_D=new Date(2026,11,4);
+var KEY='mlm.v1';var APP_V='8.60',APP_D=new Date(2026,11,4);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#db2777'],['slate','#334155'],['blush','#f472b6'],['fuchsia','#a21caf'],['yellow','#facc15','#854d0e','#1c1917'],['mint','#34d399','','#1c1917']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -416,7 +416,7 @@ function settings(){
  '<div class="card"><b>'+t('notif')+'</b><p class="note">'+t('perm')+': '+esc(permWord(p))+'<br>'+esc(pTxt(p))+'</p>'+[[ 'unfinished',t('nUTitle')],['reached',t('nRTitle')],['missed',t('nMTitle')],['morning',t('nSLabel')],['notime',t('nNTLabel')]].map(function(o){return '<div class="row"><span class="title">'+esc(o[1])+'</span><span class="tst">'+t(c[o[0]]?'on':'off')+'</span><button type="button" role="switch" aria-checked="'+(c[o[0]]?'true':'false')+'" aria-label="'+esc(o[1])+'" class="tgl'+(c[o[0]]?' on':'')+'" data-a="ncfg" data-id="'+o[0]+'"><i></i></button></div>'}).join('')+'<div class="row" style="padding:10px 0"><span class="title">'+t('nSTime')+'</span><div class="tf" style="flex:none"><button type="button" class="tval'+(c.time?'':' none')+'" id="n_tval" data-a="nto" style="flex:none;min-width:104px">'+(c.time?fmt12(c.time)+' '+t((+String(c.time).split(':')[0]>=12)?'pm':'am'):t('tmNone'))+'</button><button type="button" class="tx" data-a="ntr" aria-label="'+t('tpClear')+'">✕</button></div><input type="hidden" id="nTime" value="'+esc(c.time)+'"></div>'+'<button class="btn save acc" data-a="ntime">'+t('nmSave')+'</button>'+((sup&&p!=='granted'&&p!=='denied')?'<button class="btn acc" data-a="perm" style="margin-top:8px">'+t('enable')+'</button>':'')+'</div>'+'<div class="card"><b>'+t('backup')+'</b><p class="note">'+t('backupTxt')+'</p><button class="btn acc" data-a="exp">'+t('dl')+'</button><label class="btn acc" style="display:grid;place-items:center;margin:8px 0 0;font-size:14.5px">'+t('restore')+'<input type="file" id="imp" accept=".json" hidden></label></div>'+
  '<div class="card note">'+t('counts')(S.goals.length,S.tasks.length)+'</div><div class="ver">v'+APP_V+sep()+dfmt(APP_D,{day:'numeric',month:'short'})+'</div>'}
 
-function sheet(inner){document.getElementById('over').innerHTML='<div class="scrim" data-a="scrim"><div class="sheet">'+inner+'</div></div>'}
+function sheet(inner){document.getElementById('over').innerHTML='<div class="scrim" data-a="scrim"><div class="sheet">'+inner+'</div></div>';try{vvWatch()}catch(e){}}
 function close(){GDUP=null;document.getElementById('over').innerHTML=''}
 var LK={on:false,y:0};
 function lockSync(){var o=document.getElementById('over'),p=document.getElementById('tpick');if(!o)return;var want=!!(o.firstChild||document.getElementById('cf')||(p&&p.classList.contains('on'))),b=document.body.style;
@@ -505,13 +505,18 @@ document.addEventListener('click',function(e){
  else if(a==='exp'){var blob=new Blob([JSON.stringify(S)],{type:'application/json'});var l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='my-life-manager-backup-'+ymd(new Date())+'.json';l.click()}
 });
 document.getElementById('fab').onclick=function(){ui.menu=!ui.menu;render()};
-document.addEventListener('focusin',function(e){var t=e.target;if(!t||!t.closest)return;var sh=t.closest('.sheet, .tpsheet');if(!sh)return;var y=sh.scrollTop,stop=false;
+function sheetAnchor(el,sh){var stop=false;
+ function base(){var r=el.getBoundingClientRect(),b=sh.getBoundingClientRect();return r.top-b.top+sh.scrollTop}
+ var rel=base()-sh.scrollTop;
  function c(){stop=true}
  sh.addEventListener('touchstart',c,{once:true,passive:true});sh.addEventListener('pointerdown',c,{once:true});
- function keep(){if(stop||!sh.parentNode)return;if(sh.scrollTop!==y)sh.scrollTop=y}
+ function keep(){if(stop||!sh.parentNode)return;var w=base()-rel;if(Math.abs(sh.scrollTop-w)>1)sh.scrollTop=w}
  keep();requestAnimationFrame(function(){keep();requestAnimationFrame(keep)});
- [40,120,300,600,900].forEach(function(ms){setTimeout(keep,ms)});
- if(window.visualViewport){var vv=window.visualViewport;vv.addEventListener('resize',keep);setTimeout(function(){vv.removeEventListener('resize',keep)},1200)}});
+ [30,70,120,200,320,480,700,950,1250].forEach(function(ms){setTimeout(keep,ms)});
+ if(window.visualViewport){var vv=window.visualViewport;var on=function(){keep()};vv.addEventListener('resize',on);vv.addEventListener('scroll',on);setTimeout(function(){vv.removeEventListener('resize',on);vv.removeEventListener('scroll',on)},1600)}}
+function vvFit(){var vv=window.visualViewport;if(!vv)return;var sc=document.querySelector('#over .scrim');if(!sc)return;var h=Math.round(vv.height),t=Math.round(vv.offsetTop||0);sc.style.height=h+'px';sc.style.top=t+'px';sc.style.bottom='auto';var sh=sc.querySelector('.sheet')||sc.querySelector('.tpsheet');if(sh)sh.style.maxHeight=Math.max(200,Math.round(h*0.92))+'px'}
+function vvWatch(){if(window.visualViewport){var vv=window.visualViewport;vv.removeEventListener('resize',vvFit);vv.removeEventListener('scroll',vvFit);vv.addEventListener('resize',vvFit);vv.addEventListener('scroll',vvFit)}vvFit()}
+document.addEventListener('focusin',function(e){var t=e.target;if(!t||!t.closest)return;var sh=t.closest('.sheet, .tpsheet');if(!sh)return;sheetAnchor(t,sh)});
 document.addEventListener('input',function(e){if(e.target.id==='f_act'){fitAct()}if(e.target.id==='f_ttype'){var rv=String(e.target.value||'').replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))}).trim(),hp=/[apصم]/i.test(rv),hh=/^\d{3,4}$/.test(rv)?+rv.slice(0,-2):(/^\d{1,2}/.test(rv)?+/^\d{1,2}/.exec(rv)[0]:0),pmv=hp?ui.tpH>=12:(hh===12||(hh>=1&&hh<=6));var p=parseTime(rv,pmv);if(p){ui.tpH=+p.split(':')[0];ui.tpM=+p.split(':')[1];tpDraw()}}});
 document.addEventListener('change',function(e){if(e.target.id==='f_focus'){S.focusId=e.target.value;save();render();return}if(e.target.id==='imp'){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=normRestore(JSON.parse(r.result));if(!d)throw 0;S=d;cleanGoals();nDef();save();applyLang();render();notifRun();toast(t('restored'))}catch(x){toast(t('badFile'))}};r.readAsText(f)}});
 function fitAct(){var e=document.getElementById('f_act');if(!e)return;e.style.height='auto';e.style.height=Math.min(Math.max(e.scrollHeight,60),180)+'px'}
@@ -704,4 +709,4 @@ window.mlmOpenTask=mlmOpenTask;
 
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}</script>
 <div class="tp" id="tpick" aria-hidden="true"><div class="tpsheet"><div class="tph"><b id="tptitle"></b><button class="tpx" data-a="tpc" aria-label="close">✕</button></div><div class="tpv" id="tpv"></div><div class="tplbl" id="tphl"></div><div class="tpgrid" id="tph"></div><div class="tplbl" id="tpml"></div><div class="tpgrid" id="tpm"></div><div class="ampm tpa" id="tpampm" role="group"><button type="button" class="seg" data-a="tpp" data-id="am"></button><button type="button" class="seg" data-a="tpp" data-id="pm"></button></div><div class="tptype"><span id="tptypel"></span><input id="f_ttype" inputmode="numeric" autocomplete="off" placeholder="730"></div><div class="tprow"><button type="button" class="tpclear" data-a="tpclr" id="tpclr"></button><button type="button" class="tpsave" data-a="tpok" id="tpok"></button></div></div></div></body>
- </html>
+</html>
