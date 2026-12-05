@@ -198,7 +198,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'متوقف',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',nNTLabel:'ذكّرني بالمهام غير المحددة بوقت',nNTTitle:'مهام بدون وقت',nOTitle:'مهمة متأخرة',nOBody:function(k,d,tm){return 'كان موعد «'+k+'» '+(d?'يوم '+d+' ':'')+'الساعة '+tm+'.'},nMore:function(k){return ' +'+k+' أخرى'},remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس.';if(v===2)return 'لديك مهمتان لم تكتملا من أمس.';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس.';return 'لديك '+k+' مهمة لم تكتمل من أمس.'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return arC(g,'هدف','هدفان','أهداف','واحد','لا توجد')+sep()+arC(t,'مهمة','مهمتان','مهام','واحدة')},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'تم',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='8.41',APP_D=new Date(2026,11,4);
+var KEY='mlm.v1';var APP_V='8.42',APP_D=new Date(2026,11,4);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#db2777'],['slate','#334155'],['blush','#f472b6'],['fuchsia','#a21caf'],['yellow','#facc15','#854d0e','#1c1917'],['mint','#34d399','','#1c1917']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -557,11 +557,11 @@ function normRestore(d){
  if(!d.fired||typeof d.fired!=='object'||Array.isArray(d.fired))d.fired={};
  if(!d.notif||typeof d.notif!=='object'||Array.isArray(d.notif))d.notif={};
  return d}
-function dueAt(x){if(!x||!x.date||!(x.end||x.time))return 0;var p=String(x.end||x.time).split(':'),d=parse(x.date);d.setHours(+p[0],+p[1],0,0);return d.getTime()}
+var OVG=3600000;function dueAt(x){if(!x||!x.date||!(x.end||x.time))return 0;var p=String(x.end||x.time).split(':'),d=parse(x.date);d.setHours(+p[0],+p[1],0,0);return d.getTime()}
 function ovKey(x){return 'o:'+x.id+':'+x.date+'T'+(x.end||x.time)}
 function ovBody(x){var d=x.date===ymd(new Date())?'':dfmt(parse(x.date),{day:'numeric',month:'short'});return t('nOBody')(String(x.title||''),d,tl12(x.end||x.time))}
 function ovRun(){var c=nDef();nSync();var now=Date.now(),since=Math.max(S.notif.ovSince||now,now-86400000);
- var cand=S.tasks.filter(function(x){if(x.done||!x.date||!(x.end||x.time)||gDoneOf(x))return false;var d=dueAt(x);return d>since&&d<=now&&!S.notif.sent[ovKey(x)]}).sort(function(a,b){return dueAt(b)-dueAt(a)});
+ var cand=S.tasks.filter(function(x){if(x.done||!x.date||!(x.end||x.time)||gDoneOf(x))return false;var d=dueAt(x)+OVG;return d>since&&d<=now&&!S.notif.sent[ovKey(x)]}).sort(function(a,b){return dueAt(b)-dueAt(a)});
  var ok=true;cand.forEach(function(x,i){if(i>=10){S.notif.sent[ovKey(x)]=now;return}if(!nFire(ovKey(x),t('nOTitle'),ovBody(x),x.id))ok=false});
  if(ok){S.notif.ovSince=now;save()}}
 function ntList(day){return S.tasks.filter(function(x){return x.date===day&&!(x.time||x.end)&&!x.done&&!gDoneOf(x)})}
@@ -585,7 +585,7 @@ function nPlan(){try{
   if(ad){if(c.reached&&!S.notif.sent[rk])add(rk,ea,t('nRTitle'),t('nReached')(g.title),false)}
   else if(c.missed){var lf2=gs.filter(function(x){return !x.done}).length;if(lf2>0)add(mk,ea,t('nMTitle'),t('nMissed')(g.title,n(lf2),lf2),false)}});
  if(c.notime)ntTimes().slice(0,2).forEach(function(tm,j){var q=tm.split(':');for(var i=0;i<8;i++){var cd=new Date(td.getFullYear(),td.getMonth(),td.getDate()+i,+q[0],+q[1],0,0);if(cd.getTime()<=now)continue;var cs=ymd(cd),l=ntList(cs);if(l.length){add('nt'+j+':'+cs,cd.getTime(),t('nNTTitle'),ntBody(l),false);break}}});
- S.tasks.filter(function(x){return x.date&&(x.end||x.time)&&!x.done&&!gDoneOf(x)}).map(function(x){return{x:x,at:dueAt(x)}}).filter(function(o){return o.at>now&&o.at<now+60*86400000}).sort(function(a,b){return a.at-b.at}).slice(0,60).forEach(function(o){add(ovKey(o.x),o.at,t('nOTitle'),ovBody(o.x),false)});
+ S.tasks.filter(function(x){return x.date&&(x.end||x.time)&&!x.done&&!gDoneOf(x)}).map(function(x){return{x:x,at:dueAt(x)+OVG}}).filter(function(o){return o.at>now&&o.at<now+60*86400000}).sort(function(a,b){return a.at-b.at}).slice(0,60).forEach(function(o){add(ovKey(o.x),o.at,t('nOTitle'),ovBody(o.x),false)});
  var old=(S.notif.sched&&typeof S.notif.sched==='object')?S.notif.sched:{};
  if(JSON.stringify(plan)===JSON.stringify(old))return;
  Object.keys(old).forEach(function(k){if(!plan[k]){try{b.cancelUpdate(k)}catch(e){}delete old[k]}});
