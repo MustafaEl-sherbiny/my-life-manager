@@ -202,7 +202,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'متوقف',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',nNTLabel:'ذكّرني بالمهام غير المحددة بوقت',nNTTitle:'مهام بدون وقت',nOTitle:'مهمة متأخرة',nOBody:function(k,d,tm){return 'كان موعد «'+k+'» '+(d?'يوم '+d+' ':'')+'الساعة '+tm+'.'},nMore:function(k){return ' +'+k+' أخرى'},remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',ok:'موافق',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس.';if(v===2)return 'لديك مهمتان لم تكتملا من أمس.';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس.';return 'لديك '+k+' مهمة لم تكتمل من أمس.'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return arC(g,'هدف','هدفان','أهداف','واحد','لا توجد')+sep()+arC(t,'مهمة','مهمتان','مهام','واحدة')},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'تم',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='8.88',APP_D=new Date(2026,11,7);
+var KEY='mlm.v1';var APP_V='8.89',APP_D=new Date(2026,11,7);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#db2777'],['slate','#334155'],['blush','#f472b6'],['fuchsia','#a21caf'],['yellow','#facc15','#854d0e','#1c1917'],['mint','#34d399','','#1c1917']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -750,26 +750,28 @@ function swcRelease(c,cnl,ev){if(!SWC.act)return;SWC.act=0;
   var ti=dx<0?2:0,rtl=(S.lang==='ar'),delta=(ti===2)?(rtl?-1:1):(rtl?1:-1);
   swcCommit(c,ti,delta);return}
 swcSetX(c,0,200,0)}
+function swcSkip(t){try{return !!(t&&t.closest&&t.closest('header,#tabs,#fab,#over,#menuHost'))}catch(e){return false}}
 function swcGet(){var c=document.getElementById('swc');return (c&&ui.tab==='today')?c:null}
 function swcInit(){var c=document.getElementById('swc');if(!c||c.__i)return;c.__i=1;
  swcFit(c);swcSetX(c,0,0,0);
  var mn=document.getElementById('main');mn.style.touchAction='pan-y';
- if(mn.__sw)return;mn.__sw=1;
- mn.addEventListener('touchstart',function(e){var c=swcGet();if(!c)return;
+ try{document.documentElement.style.touchAction='pan-y pinch-zoom';document.body.style.touchAction='pan-y pinch-zoom'}catch(e0){}
+ if(document.__sw)return;document.__sw=1;
+ document.addEventListener('touchstart',function(e){if(swcSkip(e.target))return;var c=swcGet();if(!c)return;
   if(SWC.busy){swcFlush();if(SWC.busy&&Date.now()-SWC.busyAt>600)swcBusy(0)}
   swcSetX(c,0,0,0);
   if(!e.touches||e.touches.length!==1){SWC.act=0;return}
   SWC.sx=e.touches[0].clientX;SWC.sy=e.touches[0].clientY;
   SWC.mx=0;SWC.my=0;SWC.horiz=0;SWC.act=1;SWC.ts++;SWC.dmax=0},{passive:true});
- mn.addEventListener('touchmove',function(e){var c=swcGet();if(!c)return;
+ document.addEventListener('touchmove',function(e){if(swcSkip(e.target))return;var c=swcGet();if(!c)return;
   if(!SWC.act||!e.touches||e.touches.length!==1)return;
   var dx=e.touches[0].clientX-SWC.sx,dy=e.touches[0].clientY-SWC.sy,W=swcW(c);
   SWC.mx=dx;SWC.my=dy;
   if(Math.abs(dx)>SWC.dmax)SWC.dmax=Math.abs(dx);
   if(!SWC.horiz&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy))SWC.horiz=1;
   if(SWC.horiz){if(dx>W)dx=W;if(dx<-W)dx=-W;swcSetX(c,dx,0,0)}},{passive:true});
- mn.addEventListener('touchend',function(e){var c=swcGet();if(!c){SWC.act=0;return}swcRelease(c,0,e)},{passive:true});
- mn.addEventListener('touchcancel',function(e){var c=swcGet();if(!c){SWC.act=0;return}swcRelease(c,1,e)},{passive:true});
+ document.addEventListener('touchend',function(e){if(swcSkip(e.target)){SWC.act=0;return}var c=swcGet();if(!c){SWC.act=0;return}swcRelease(c,0,e)},{passive:true});
+ document.addEventListener('touchcancel',function(e){if(swcSkip(e.target)){SWC.act=0;return}var c=swcGet();if(!c){SWC.act=0;return}swcRelease(c,1,e)},{passive:true});
  window.addEventListener('resize',function(){var c=swcGet();if(c)swcFit(c)})}
 function swcCaps(){var f=window.CSS&&CSS.supports?CSS.supports.bind(CSS):null;if(!f)return {sn:null,sp:null};
  var a=null,b=null;try{a=f('scroll-snap-type','x mandatory')}catch(e){}try{b=f('scroll-snap-stop','always')}catch(e){}
@@ -868,4 +870,4 @@ window.mlmOpenTask=mlmOpenTask;
 })();
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                </html>
+ </html>
