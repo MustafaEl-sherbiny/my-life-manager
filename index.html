@@ -129,7 +129,7 @@ html[dir=rtl] .trow{padding:3px 12px 3px 2px}
 .tpb.on{background:var(--pri-bg);color:var(--on-pri)}
 .tpa{display:flex;gap:8px;margin:14px 0 4px}
 .tpa .seg{flex:1;min-height:48px;font-size:15px;background:var(--bg);border-radius:12px;color:var(--mute)}
-.tpa .seg.on{background:var(--pri-bg);color:var(--on-pri)}
+.tpa .chip .cn{font:inherit;font-variant-numeric:tabular-nums;opacity:.55}.seg.on{background:var(--pri-bg);color:var(--on-pri)}
 .tptype{display:flex;gap:8px;align-items:center;margin-top:12px}
 .tptype span{font-size:12px;color:var(--mute);flex:none}
 .tptype input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font:inherit;font-size:15px;color:var(--ink);min-width:0}
@@ -202,7 +202,7 @@ ar:{home:'الرئيسية',today:'اليوم',week:'الأسبوع',month:'ال
  nSet:'التحديثات',on:'مفعّل',off:'متوقف',nSTime:'وقت الملخص',nSLabel:'ملخص الصباح',nNTLabel:'ذكّرني بالمهام غير المحددة بوقت',nNTTitle:'مهام بدون وقت',nOTitle:'مهمة متأخرة',nOBody:function(k,d,tm){return 'كان موعد «'+k+'» '+(d?'يوم '+d+' ':'')+'الساعة '+tm+'.'},nMore:function(k){return ' +'+k+' أخرى'},remPast:'وقت التذكير مضى بالفعل، لذا سيرن الآن.',ok:'موافق',permGranted:'مسموح',permDenied:'ممنوع',permDefault:'لم يُحدَّد بعد',nUTitle:'مهام لم تكتمل',nRTitle:'تحقق الهدف',nMTitle:'الهدف لم يتحقق',nSTitle:'اليوم',nUnfinished:function(k,v){if(v===1)return 'لديك مهمة واحدة لم تكتمل من أمس.';if(v===2)return 'لديك مهمتان لم تكتملا من أمس.';if(v>=3&&v<=10)return 'لديك '+k+' مهام لم تكتمل من أمس.';return 'لديك '+k+' مهمة لم تكتمل من أمس.'},nReached:function(g){return g},nMissed:function(g,k,v){if(v===1)return g+' — بقيت مهمة واحدة';if(v===2)return g+' — بقيت مهمتان';if(v>=3&&v<=10)return g+' — بقيت '+k+' مهام';return g+' — بقيت '+k+' مهمة'},nMorning:function(k,nv,m,mv){var a;if(nv===1)a='مهمة واحدة';else if(nv===2)a='مهمتان';else if(nv>=3&&nv<=10)a=k+' مهام';else a=k+' مهمة';var b;if(mv===0)b='لا شيء مستحق';else if(mv===1)b='واحدة مستحقة';else if(mv===2)b='اثنتان مستحقتان';else b=m+' مستحقة';return a+'، '+b},
  backup:'نسخة احتياطية',backupTxt:'بياناتك محفوظة على هذا الجهاز فقط. خذ نسخة قبل مسح بيانات المتصفح.',dl:'تنزيل نسخة احتياطية',restore:'استرجاع من ملف',restored:'تم الاسترجاع',badFile:'ملف غير صالح',
  counts:function(g,t){return arC(g,'هدف','هدفان','أهداف','واحد','لا توجد')+sep()+arC(t,'مهمة','مهمتان','مهام','واحدة')},days:'الأيام',lang:'اللغة',theme:'الثيم',mode:'الوضع',light:'نهاري',dark:'ليلي',logo:'الشعار',classic:'كلاسيك',ember:'إمبر',tag:'خطّط. نفّذ. أنجز.',pct:'٪',progress:function(p){return p+'٪'},doneAria:'تم',saveFail:'تعذر الحفظ',noNotif:'المتصفح لا يدعم الإشعارات',loc:'ar-EG'}};
-var KEY='mlm.v1';var APP_V='8.84',APP_D=new Date(2026,11,6);
+var KEY='mlm.v1';var APP_V='8.85',APP_D=new Date(2026,11,6);
 var THEMES=[['blue','#1d4ed8'],['green','#15803d'],['purple','#7c3aed'],['teal','#0f766e'],['orange','#c2410c'],['red','#b91c1c'],['pink','#db2777'],['slate','#334155'],['blush','#f472b6'],['fuchsia','#a21caf'],['yellow','#facc15','#854d0e','#1c1917'],['mint','#34d399','','#1c1917']];
 
 function hx(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
@@ -312,7 +312,7 @@ function taskRow(x,showGoal){
 function goalCard(g){
  return '<div class="card goal" data-gid="'+esc(g.id)+'"><div class="row"><button class="chk'+(g.done?' on':'')+'" data-a="tg" data-id="'+g.id+'" aria-label="'+t('doneAria')+'">'+(g.done?'✓':'')+'</button><div class="title gt'+(g.done?' done':'')+'">'+esc(g.title)+(g.notes&&String(g.notes).trim()?'<div class="tnote">'+esc(String(g.notes).replace(/\s*\n\s*/g,' ').trim())+'</div>':'')+'</div><div class="acts"><button class="act" data-a="eg" data-id="'+g.id+'" aria-label="'+t('aEdit')+'">'+IC.pen+'</button><button class="act" data-a="dgo" data-id="'+g.id+'" aria-label="'+t('aDup')+'">'+IC.dup+'</button><button class="act" data-a="xg" data-id="'+g.id+'" aria-label="'+t('aDel')+'">'+IC.trash+'</button></div></div></div>'}
 function br(s){return esc(s).replace(/\n/g,'<br>')}
-function chips(){var fs=['all','remaining','overdue','done'];return '<div class="chips">'+fs.map(function(f){return '<button class="chip'+(ui.filter===f?' on':'')+'" data-a="flt" data-id="'+f+'">'+t(f==='all'?'all':f==='overdue'?'late':f)+'</button>'}).join('')+'</div>'}
+function chips(c){var fs=['all','remaining','overdue','done'];return '<div class="chips">'+fs.map(function(f){return '<button class="chip'+(ui.filter===f?' on':'')+'" data-a="flt" data-id="'+f+'">'+t(f==='all'?'all':f==='overdue'?'late':f)+'<span class="cn">'+(c&&c[f]!=null?('&nbsp;'+n(c[f])):'')+'</span></button>'}).join('')+'</div>'}
 function overdue(x){return bucket(x)==='overdue'}
 function undone(x){return !x.done}
 function passF(x){var f=ui.filter;if(!f||f==='all')return true;return bucket(x)===f}
@@ -685,7 +685,7 @@ function dayBodyRaw(dd0){var isT=dd0===ymd(new Date()),tk=dd0,html='';
   var od=tt.filter(function(x){return bucket(x)==='overdue'}).sort(byOrd);
   var td2=tt.filter(function(x){return bucket(x)==='remaining'}).sort(byOrd),dd=tt.filter(function(x){return bucket(x)==='done'}).sort(byOrd);
   if(tt.length)html+='<div class="card"><b>'+(t(isT?'todayProg':'dayProg')+': '+t('of')(n(done),n(tt.length)))+'</b>'+(tt.length?'<div class="bar" style="margin-bottom:0"><i style="width:'+Math.round(100*done/tt.length)+'%"></i></div>':'')+'</div>';
-  if(tt.length)html+=chips();
+  if(tt.length)html+=chips({all:tt.length,remaining:td2.length,overdue:od.length,done:dd.length});
   var grp=function(label,arr){return arr.length?'<h2>'+label+sep()+n(arr.length)+'</h2><div class="card">'+arr.map(function(x){return taskRow(x,true)}).join('')+'</div>':''};
   var fl=tt.length?(ui.filter||'all'):'all';
   if(fl==='remaining')html+=grp(t('remaining'),td2)||('<div class="empty">'+t('noTasks')+'</div>');
@@ -867,4 +867,4 @@ window.mlmOpenTask=mlmOpenTask;
 })();
 </script>
 </body>
-</html>
+ </html>
